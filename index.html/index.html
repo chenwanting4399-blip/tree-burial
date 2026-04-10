@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>归 · 树葬与生命的告别 · SDG 03</title>
+  <style>
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── 8px Baseline Grid ─── */
+:root {
+  /* Spacing scale: multiples of 8px */
+  --s1:  8px;
+  --s2:  16px;
+  --s3:  24px;
+  --s4:  32px;
+  --s5:  40px;
+  --s6:  48px;
+  --s7:  56px;
+  --s8:  64px;
+  --s9:  72px;
+  --s10: 80px;
+  --s11: 88px;
+  --s12: 96px;
+
+  /* Palette (simplified, two-mode + one accent) */
+  --ink:      #1c1a16;
+  --ink2:     #3a3830;
+  --ink3:     #6b6760;
+  --paper:    #f4f1ea;
+  --paper2:   #fbfaf7;
+  --accent:   #2f6b4a; /* forest */
+  --accent2:  #244e39;
+  --brand:    #2a3660; /* indigo */
+  --brand2:   #3d507a;
+  --line:     rgba(28,26,22,0.12);
+  --lineInv:  rgba(232,237,232,0.14);
+  --shadow:   0 20px 50px rgba(0,0,0,0.08);
+
+  /* Typography stacks */
+  --fn: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+  --fs: Georgia, 'Times New Roman', serif;
+
+  /* Type scale (8px-aligned line-heights) */
+  --type-h1-size: 56px;
+  --type-h1-lh:   64px;
+  --type-h2-size: 40px;
+  --type-h2-lh:   48px;
+  --type-h3-size: 22px;
+  --type-h3-lh:   32px;
+  --type-body-size: 17px;
+  --type-body-lh:   30px;
+  --type-sm-size:  14px;
+  --type-sm-lh:    22px;
+
+  /* Folio bar height (legacy; folio UI removed) */
+  --folio-h: var(--s5); /* 40px = 5u */
+  --nav-h: 52px;
+  --progress-h: 2px;
+  --safe-top: calc(var(--nav-h) + var(--progress-h));
+  /* 全站统一米白底；页与页之间靠分隔线区分 */
+  --bg-a: #f5f0e8;
+  --bg-b: #f5f0e8;
+  --page-rule: rgba(28, 26, 22, 0.1);
+  --font-serif: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+  --indigo:   #2a3660;
+  --indigo2:  #3d507a;
+  --indigo3:  #5a6d96;
+  --forest:   #2f6b4a;
+  --sage:     #4a7a58;
+  --earth:    #5a4030;
+  --earth2:   #6b5a48;
+}
+
+/* ─── Scroll container ─── */
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--fn);
+  color: var(--ink);
+  background: var(--bg-a);
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Global top nav ─── */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(var(--s3), 4vw, var(--s8));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(251,250,247,0.72);
+  border-bottom: 1px solid rgba(28,26,22,0.10);
+  color: var(--ink);
+}
+.top-nav.is-dark {
+  background: rgba(10,14,12,0.62);
+  border-bottom: 1px solid rgba(232,237,232,0.10);
+  color: #e8ede8;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 220px;
+}
+.brand .brand-mark {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.brand .brand-title {
+  font-size: 13px;
+  letter-spacing: 0.10em;
+  opacity: 0.85;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  list-style: none;
+}
+.nav-links a, .nav-links button {
+  font-family: var(--fn);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  padding: 8px 10px;
+  color: inherit;
+  opacity: 0.72;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.nav-links a:hover, .nav-links button:hover { opacity: 1; background: rgba(28,26,22,0.06); }
+.top-nav.is-dark .nav-links a:hover,
+.top-nav.is-dark .nav-links button:hover { background: rgba(232,237,232,0.08); }
+.nav-links a.active { opacity: 1; background: rgba(47,107,74,0.10); }
+.top-nav.is-dark .nav-links a.active { background: rgba(125,184,125,0.12); }
+.progress {
+  position: fixed;
+  top: 52px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1199;
+  background: transparent;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--brand2) 100%);
+  transform-origin: 0 50%;
+}
+
+/* ─── Page base ─── */
+.page {
+  position: relative;
+  height: 100vh;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--page-rule);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+.page:last-of-type {
+  border-bottom: none;
+  box-shadow: none;
+}
+
+/* ─── Folio bars (top + bottom, 40px each) ─── */
+.folio-top, .folio-btm {
+  position: absolute;
+  left: 0; right: 0;
+  height: var(--folio-h);
+  display: flex;
+  align-items: center;
+  z-index: 50;
+  padding: 0 var(--s6);
+}
+.folio-top { top: 0; border-bottom: 1px solid currentColor; }
+.folio-btm { bottom: 0; border-top: 1px solid currentColor; justify-content: space-between; }
+.folio-pub {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.45;
+}
+.folio-chapter {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-left: auto;
+}
+.folio-num {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.45;
+}
+.folio-title {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  opacity: 0.45;
+}
+
+/* ─── Page inner (below fixed nav + progress) ─── */
+.page-inner {
+  position: absolute;
+  top: var(--safe-top);
+  bottom: 0;
+  left: 0; right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 clamp(var(--s5), 9vw, 128px);
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ─── Typography ─── */
+.t-h1 {
+  font-family: var(--fn);
+  font-size: var(--type-h1-size);
+  font-weight: 700;
+  line-height: var(--type-h1-lh);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--s3);
+}
+.t-h2 {
+  font-family: var(--fn);
+  font-size: var(--type-h2-size);
+  font-weight: 600;
+  line-height: var(--type-h2-lh);
+  letter-spacing: 0em;
+  margin-bottom: var(--s2);
+}
+.t-h3 {
+  font-family: var(--fn);
+  font-size: var(--type-h3-size);
+  font-weight: 600;
+  line-height: var(--type-h3-lh);
+  margin-bottom: var(--s2);
+}
+.t-body {
+  font-family: var(--fn);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: var(--type-body-lh);
+}
+.t-small {
+  font-family: var(--fn);
+  font-size: var(--type-sm-size);
+  font-weight: 400;
+  line-height: var(--type-sm-lh);
+}
+.t-quote {
+  font-family: var(--fs);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 32px; /* 4u */
+}
+.t-num {
+  font-family: var(--fn);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.chap-no {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: var(--s2);
+  display: block;
+}
+.rule-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: var(--s3) 0;
+  background: currentColor;
+  opacity: 0.25;
+}
+.pull-quote {
+  border-left: 2px solid var(--accent);
+  padding: var(--s2) 0 var(--s2) var(--s3);
+  margin: var(--s3) 0;
+}
+.pull-quote p {
+  font-family: var(--fs);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 36px;
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* ─── Side nav dots ─── */
+.side-nav {
+  position: fixed;
+  right: var(--s3);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px; /* 1u */
+  list-style: none;
+}
+.side-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, transform 0.25s;
+  display: block;
+}
+.side-dot.active {
+  background: rgba(255,255,255,0.9);
+  border-color: rgba(255,255,255,0.9);
+  transform: scale(1.5);
+}
+.side-dot.dark-dot { border-color: rgba(28,26,22,0.3); }
+.side-dot.dark-dot.active { background: rgba(28,26,22,0.8); border-color: rgba(28,26,22,0.8); }
+
+/* ─── Grid layouts ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.grid-asymm { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(48px,6vw,96px); align-items: start; }
+.grid-asymm-rev { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(48px,6vw,96px); align-items: start; }
+
+/* ─── Stat card ─── */
+.stat-card {
+  padding: var(--s3) var(--s3);
+  border-top: 1px solid currentColor;
+  border-left: none;
+  opacity: 0.9;
+}
+.stat-card .stat-num {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 64px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+.stat-card .stat-unit {
+  font-size: 16px;
+  font-weight: 400;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+.stat-card .stat-label {
+  font-size: 13px;
+  line-height: 16px;
+  margin-top: var(--s1);
+  opacity: 0.65;
+}
+
+/* Stat numbers: keep number+unit on one line */
+.stat-value { display: inline-flex; align-items: baseline; gap: 4px; }
+.stat-card .stat-num { display: inline !important; }
+.stat-card .stat-unit {
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  line-height: 64px !important;
+  opacity: 1 !important;
+  margin-left: 2px !important;
+}
+
+/* ─── Process step ─── */
+.step-item {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  padding: var(--s2) 0;
+  border-top: 1px solid currentColor;
+  opacity: 0.9;
+}
+.step-num {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  opacity: 0.4;
+  padding-top: var(--s1);
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Table ─── */
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: var(--s1) var(--s2);
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.5;
+  font-weight: 500;
+}
+.data-table td {
+  font-size: 14px;
+  line-height: 24px;
+  padding: var(--s2) var(--s2);
+  border-bottom: 1px solid currentColor;
+  opacity: 0.85;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* ─── Story card ─── */
+.story-card {
+  padding: var(--s4);
+  border: 1px solid currentColor;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.story-tag {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+/* 正文与封面均用同一米白；奇偶 class 保留便于日后扩展 */
+.page-bg-a,
+.page-bg-b {
+  background: var(--bg-a);
+  color: var(--ink);
+}
+
+/* ─── Cover（水彩树 · 与 jjh 同源）─── */
+.page.cover-page {
+  padding: 0;
+  background: var(--bg-a);
+}
+.cover-season-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: background 2s ease;
+}
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  /* 与 --bg-a 同系的暖米白渐变，略深部落在下部，无冷蓝 */
+  background:
+    radial-gradient(ellipse 110% 70% at 50% -5%, rgba(255, 252, 246, 0.9) 0%, transparent 52%),
+    radial-gradient(ellipse 90% 55% at 88% 38%, rgba(235, 226, 212, 0.45) 0%, transparent 58%),
+    radial-gradient(ellipse 75% 50% at 12% 48%, rgba(240, 232, 218, 0.5) 0%, transparent 55%),
+    linear-gradient(180deg,
+      #faf7f1 0%,
+      var(--bg-a) 42%,
+      #efe8dc 78%,
+      #e8dfd2 100%);
+}
+.cover-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.horizon-band { position: absolute; left: 0; right: 0; pointer-events: none; }
+.horizon-1 {
+  top: 54%; height: 80px;
+  background: linear-gradient(180deg, transparent 0%, rgba(110, 95, 78, 0.07) 45%, rgba(110, 95, 78, 0.1) 58%, transparent 100%);
+  filter: blur(8px);
+}
+.horizon-2 {
+  top: 60%; height: 60px;
+  background: linear-gradient(180deg, transparent 0%, rgba(90, 78, 62, 0.06) 50%, transparent 100%);
+  filter: blur(6px);
+}
+.horizon-3 {
+  top: 64%; height: 50px;
+  background: linear-gradient(180deg, transparent 0%, rgba(74, 92, 72, 0.06) 50%, transparent 100%);
+  filter: blur(10px);
+}
+.cover-water {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+  background: linear-gradient(180deg,
+    transparent 0%, rgba(80, 72, 58, 0.05) 35%,
+    rgba(72, 64, 52, 0.08) 65%, rgba(62, 56, 48, 0.1) 100%);
+  pointer-events: none;
+}
+.tree-wrap {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: min(480px, 78vw);
+  aspect-ratio: 580 / 620;
+  pointer-events: none;
+  z-index: 10;
+}
+.tree-wrap svg { width: 100%; height: 100%; }
+.tree-reflect-wrap {
+  position: absolute;
+  left: 50%;
+  top: calc(42% + min(248px, 34vw));
+  transform: translateX(-50%) scaleY(-1);
+  width: min(480px, 78vw);
+  aspect-ratio: 580 / 240;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0.14;
+  filter: blur(3px);
+}
+.tree-reflect-wrap svg { width: 100%; height: 100%; }
+.pub-meta {
+  position: absolute;
+  top: calc(var(--nav-h) + 28px);
+  left: clamp(1.5rem, 5vw, 5rem);
+  z-index: 20;
+}
+.pub-series {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--indigo3);
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+.pub-title-zh {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 22px);
+  color: var(--indigo);
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .pub-title-zh { white-space: normal; }
+}
+.pub-title-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--indigo3);
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+.pub-divider {
+  width: 32px;
+  height: 1px;
+  background: var(--indigo3);
+  opacity: 0.4;
+  margin: 14px 0;
+}
+.pub-sdg {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--indigo3);
+  opacity: 0.65;
+}
+.season-indicator {
+  position: absolute;
+  top: calc(var(--nav-h) + 28px);
+  right: clamp(1.5rem, 5vw, 5rem);
+  z-index: 20;
+  text-align: right;
+}
+.season-label {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--indigo3);
+  opacity: 0.6;
+  transition: opacity 2s ease;
+}
+.season-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 10px;
+  color: var(--indigo3);
+  letter-spacing: 0.2em;
+  opacity: 0.4;
+  margin-top: 4px;
+  transition: opacity 2s ease;
+}
+.cover-cta-wrap {
+  position: absolute;
+  bottom: clamp(5%, 9vh, 11%);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  white-space: nowrap;
+}
+.cover-cta-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  opacity: 0.38;
+}
+.ornament-line { width: 36px; height: 1px; background: var(--indigo); }
+.ornament-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--indigo);
+}
+.cover-cta-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 14px 36px;
+  position: relative;
+  transition: opacity 0.3s ease;
+  font-family: var(--font-serif);
+}
+.cover-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(42,54,96,0.30);
+  transition: border-color 0.3s;
+}
+.cover-cta-btn:hover { opacity: 0.75; }
+.cover-cta-btn:hover::before { border-color: rgba(42,54,96,0.65); }
+.cta-zh {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.28em;
+  color: var(--indigo);
+}
+.cta-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--indigo3);
+  opacity: 0.6;
+}
+.cover-page-info {
+  position: absolute;
+  bottom: 2rem;
+  left: clamp(1.5rem, 5vw, 5rem);
+  z-index: 20;
+}
+.cover-page .page-num {
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--indigo3);
+  opacity: 0.4;
+}
+.cover-pub-date {
+  position: absolute;
+  bottom: 2rem;
+  right: clamp(1.5rem, 5vw, 5rem);
+  z-index: 20;
+}
+.pub-date-text {
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--indigo3);
+  opacity: 0.4;
+}
+.cover-page { animation: coverLoad 1.8s ease forwards; }
+@keyframes coverLoad { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 640px) {
+  .pub-meta { left: 1.25rem; top: calc(var(--nav-h) + 16px); }
+  .season-indicator { right: 1.25rem; top: calc(var(--nav-h) + 16px); }
+  .pub-title-zh { font-size: 16px; }
+  .cover-cta-wrap { bottom: 5%; }
+  .cover-page-info, .cover-pub-date { display: none; }
+}
+
+a.interactive-enter {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fn);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  text-decoration: none;
+  padding: 14px 32px;
+  border: 1px solid rgba(42, 54, 96, 0.32);
+  transition: opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+a.interactive-enter:hover {
+  opacity: 0.9;
+  border-color: rgba(42, 54, 96, 0.5);
+  background: rgba(42, 54, 96, 0.04);
+}
+
+.accent { color: var(--accent); }
+
+/* Horizontal rule */
+.h-rule {
+  border: none;
+  border-top: 1px solid currentColor;
+  opacity: 0.15;
+  margin: var(--s3) 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  :root {
+    --type-h1-size: 32px;
+    --type-h1-lh:   40px;
+    --type-h2-size: 26px;
+    --type-h2-lh:   36px;
+  }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-asymm, .grid-asymm-rev { grid-template-columns: 1fr; gap: var(--s4); }
+  .page-inner { padding: 0 var(--s3); }
+  .top-nav { padding: 0 var(--s3); }
+  .brand { min-width: auto; }
+}
+
+  
+/* ══ PATCH: typography, interactions, spacing ══ */
+
+/* Tighter body line-height was 24px; Chinese needs 28 */
+.t-body  { line-height: 30px !important; }
+.t-small { line-height: 22px !important; }
+
+/* More vertical breathing on H1 */
+.t-h1 { margin-bottom: 40px !important; }
+.t-h2 { margin-bottom: 32px !important; }
+
+/* chap-no gets more bottom space */
+.chap-no { margin-bottom: 20px !important; }
+
+/* Page inner bottom clearance */
+.page-inner { padding-bottom: var(--s5) !important; }
+
+/* ── Cover CTA button ── */
+.cover-cta-btn {
+  transition: opacity 0.25s ease, transform 0.18s ease !important;
+}
+.cover-cta-btn::before {
+  transition: border-color 0.25s ease, inset 0.18s ease !important;
+}
+.cover-cta-btn:hover { opacity: 1 !important; }
+.cover-cta-btn:hover::before {
+  border-color: rgba(42,54,96,0.60) !important;
+  inset: -3px !important;
+}
+.cover-cta-btn:active {
+  transform: scale(0.97) !important;
+  opacity: 0.85 !important;
+}
+/* Arrow that reveals on hover */
+.cta-arrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--indigo3);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s ease 0.05s, transform 0.3s ease 0.05s;
+  font-style: normal;
+  font-family: var(--fn);
+  margin-top: 6px;
+}
+.cover-cta-btn:hover .cta-arrow {
+  opacity: 0.45;
+  transform: translateY(0);
+}
+
+/* ── Nav links: no underline, simple opacity only ── */
+.nav-links a, .nav-links button { position: relative; }
+
+/* ── Interactive enter link ── */
+a.interactive-enter {
+  position: relative;
+  overflow: hidden;
+  gap: 12px;
+}
+a.interactive-enter::after {
+  content: '→';
+  font-size: 13px;
+  display: inline-block;
+  transform: translateX(-6px);
+  opacity: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+a.interactive-enter:hover::after {
+  transform: translateX(0);
+  opacity: 1;
+}
+a.interactive-enter:active {
+  background: rgba(42,54,96,0.07) !important;
+  transform: translateY(1px);
+}
+
+/* ── Side dots: tooltip on hover ── */
+.side-dot {
+  position: relative;
+}
+.side-dot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--fn);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  background: var(--ink);
+  color: #f5f0e8;
+  padding: 3px 8px;
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+.side-dot:hover::after { opacity: 0.85; }
+.side-dot.dark-dot::after { background: var(--ink); }
+
+/* ── Story cards: hover lift ── */
+.story-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+  cursor: default;
+}
+.story-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(28,26,22,0.07);
+}
+
+/* ── Step items: hover highlight ── */
+.step-item {
+  transition: background 0.18s ease;
+  padding-left: var(--s2);
+  padding-right: var(--s2);
+  margin-left: calc(-1 * var(--s2));
+  margin-right: calc(-1 * var(--s2));
+}
+.step-item:hover {
+  background: rgba(47,107,74,0.04);
+}
+
+/* ── Data table: row hover ── */
+.data-table tbody tr {
+  transition: background 0.15s ease;
+}
+.data-table tbody tr:hover {
+  background: rgba(47,107,74,0.04);
+}
+
+/* ── SDG dimension cards: hover effect ── */
+[style*="border:1px solid var(--line)"] {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+[style*="border:1px solid var(--line)"]:hover {
+  border-color: rgba(47,107,74,0.25) !important;
+  box-shadow: 0 4px 16px rgba(47,107,74,0.06);
+}
+
+/* ── Healing info cards: hover ── */
+[style*="background:rgba(74,124,89,0.06)"] {
+  transition: background 0.2s ease, transform 0.2s ease;
+  cursor: default;
+}
+[style*="background:rgba(74,124,89,0.06)"]:hover {
+  background: rgba(74,124,89,0.10) !important;
+  transform: translateX(3px);
+}
+
+/* ── Page-entry fade in ── */
+.page-inner > *,
+.page-inner .grid-asymm > *,
+.page-inner .grid-asymm-rev > *,
+.page-inner .grid-2 > *,
+.page-inner .grid-3 > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: none;
+}
+.page.entered .page-inner > *,
+.page.entered .page-inner .grid-asymm > *,
+.page.entered .page-inner .grid-asymm-rev > *,
+.page.entered .page-inner .grid-2 > *,
+.page.entered .page-inner .grid-3 > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.page.entered .page-inner > *:nth-child(1) { transition-delay: 0.04s; }
+.page.entered .page-inner > *:nth-child(2) { transition-delay: 0.12s; }
+.page.entered .page-inner > *:nth-child(3) { transition-delay: 0.20s; }
+.page.entered .page-inner > *:nth-child(4) { transition-delay: 0.28s; }
+.page.entered .page-inner .grid-asymm > *:nth-child(1),
+.page.entered .page-inner .grid-asymm-rev > *:nth-child(1),
+.page.entered .page-inner .grid-2 > *:nth-child(1) { transition-delay: 0.08s; }
+.page.entered .page-inner .grid-asymm > *:nth-child(2),
+.page.entered .page-inner .grid-asymm-rev > *:nth-child(2),
+.page.entered .page-inner .grid-2 > *:nth-child(2) { transition-delay: 0.22s; }
+.page.entered .page-inner .grid-3 > *:nth-child(1) { transition-delay: 0.08s; }
+.page.entered .page-inner .grid-3 > *:nth-child(2) { transition-delay: 0.17s; }
+.page.entered .page-inner .grid-3 > *:nth-child(3) { transition-delay: 0.26s; }
+/* Cover page: never hide */
+.cover-page .page-inner > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* ── Keyboard shortcut overlay ── */
+#kb-hint {
+  position: fixed;
+  bottom: var(--s4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1300;
+  background: var(--ink);
+  color: #f5f0e8;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  padding: 8px 20px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+#kb-hint.visible { opacity: 0.85; }
+
+@keyframes ripple {
+  to { transform: scale(18); opacity: 0; }
+}
+
+
+/* ── Final polish overrides ── */
+
+/* chap-no: slightly larger, more presence */
+.chap-no {
+  font-size: 11px !important;
+  letter-spacing: 0.30em !important;
+  margin-bottom: 24px !important;
+}
+
+/* rule-line: slightly thicker accent */
+.rule-line {
+  width: 48px !important;
+  height: 1.5px !important;
+  background: var(--accent) !important;
+  opacity: 0.45 !important;
+  margin: 32px 0 !important;
+}
+
+/* step-item: more breathing room */
+.step-item { padding: 20px 0 !important; gap: 28px !important; }
+.step-num { font-size: 12px !important; letter-spacing: 0.18em !important; }
+
+/* story-card: more generous padding */
+.story-card { padding: 32px !important; gap: 16px !important; }
+.story-tag { font-size: 11px !important; letter-spacing: 0.24em !important; margin-bottom: 4px; }
+
+/* data table: better row height */
+.data-table td { padding: 14px 16px !important; font-size: 15px !important; line-height: 24px !important; }
+.data-table th { padding: 10px 16px !important; font-size: 11px !important; letter-spacing: 0.16em !important; }
+
+/* stat-card padding */
+.stat-card { padding: 28px 24px !important; }
+.stat-card .stat-label { font-size: 14px !important; line-height: 22px !important; margin-top: 10px !important; }
+.stat-card .stat-unit { font-size: 20px !important; }
+
+/* pull-quote left border */
+.pull-quote { padding: 20px 0 20px 28px !important; margin: 32px 0 !important; border-left-width: 2px !important; }
+
+/* interactive enter button — more presence */
+a.interactive-enter {
+  font-size: 13px !important;
+  padding: 18px 40px !important;
+  letter-spacing: 0.18em !important;
+}
+
+/* SDG grid cards */
+[style*="border:1px solid var(--line)"] {
+  padding: 28px !important;
+}
+
+/* healing cards */
+[style*="background:rgba(74,124,89,0.06)"] {
+  padding: 24px 28px !important;
+  margin-bottom: 2px;
+}
+
+/* policy section top borders */
+[style*="border-top:2px solid"] { padding-top: 20px !important; margin-bottom: 24px !important; }
+
+/* h-rule: slightly more margin */
+.h-rule { margin: 32px 0 !important; }
+
+
+/* ════════════════════════════════════════════════════════════════
+   REDESIGN OVERRIDE  —  Swiss-spa, premium, minimalist
+   Palette: parchment bg / charcoal ink / single forest accent
+   ════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Unified design tokens (override root) ── */
+:root {
+  --R-bg:       #F5F0E8;
+  --R-ink:      #1A1816;
+  --R-ink60:    rgba(26,24,22,0.60);
+  --R-ink40:    rgba(26,24,22,0.40);
+  --R-ink12:    rgba(26,24,22,0.10);   /* ALL borders, ALL rules */
+  --R-accent:   #2D6147;               /* single accent, used sparingly */
+  --R-accent08: rgba(45,97,71,0.07);   /* card tint */
+  --R-nav-bg:   rgba(245,240,232,0.94);
+  --R-radius:   2px;
+  --R-fn: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+}
+
+/* ── 2. Body & page base ── */
+body { background: var(--R-bg) !important; color: var(--R-ink) !important; }
+.page-bg-a, .page-bg-b { background: var(--R-bg) !important; color: var(--R-ink) !important; }
+.page { border-bottom: 1px solid var(--R-ink12) !important; box-shadow: none !important; }
+.page:last-of-type { border-bottom: none !important; }
+
+/* ── 3. Navigation ── */
+.top-nav {
+  background: var(--R-nav-bg) !important;
+  border-bottom: 1px solid var(--R-ink12) !important;
+  color: var(--R-ink) !important;
+  height: 52px !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+.top-nav.is-dark { background: rgba(26,24,22,0.92) !important; }
+.brand-mark { font-size: 11px !important; letter-spacing: 0.22em !important; opacity: 0.45 !important; }
+.brand-title { font-size: 13px !important; letter-spacing: 0.08em !important; opacity: 0.80 !important; font-weight: 500 !important; }
+.nav-links a, .nav-links button {
+  font-size: 11px !important;
+  letter-spacing: 0.16em !important;
+  opacity: 0.52 !important;
+  padding: 7px 12px !important;
+  border-radius: var(--R-radius) !important;
+  transition: opacity 0.18s ease, background 0.18s ease !important;
+}
+.nav-links a:hover, .nav-links button:hover { opacity: 0.85 !important; background: var(--R-ink12) !important; }
+.nav-links a.active { opacity: 0.92 !important; background: var(--R-accent08) !important; color: var(--R-accent) !important; }
+/* ensure NO underline pseudo-element */
+.nav-links a::after { display: none !important; }
+
+/* Progress bar */
+.progress > i { background: var(--R-accent) !important; }
+
+/* ── 4. Side dots ── */
+.side-dot {
+  border: 1.5px solid var(--R-ink40) !important;
+  background: transparent !important;
+}
+.side-dot.active { background: var(--R-ink) !important; border-color: var(--R-ink) !important; }
+.side-dot.dark-dot { border-color: var(--R-ink40) !important; }
+.side-dot.dark-dot.active { background: var(--R-ink) !important; border-color: var(--R-ink) !important; }
+.side-dot::after { background: var(--R-ink) !important; color: var(--R-bg) !important; border: none !important; }
+
+/* ── 5. Typography hierarchy — strict 5-level system ── */
+.chap-no {
+  font-family: var(--R-fn) !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase !important;
+  color: var(--R-ink) !important;
+  opacity: 0.38 !important;
+  display: block !important;
+  margin-bottom: 24px !important;
+}
+.t-h1 {
+  font-family: var(--R-fn) !important;
+  font-size: var(--type-h1-size) !important;
+  font-weight: 700 !important;
+  line-height: var(--type-h1-lh) !important;
+  letter-spacing: -0.02em !important;
+  color: var(--R-ink) !important;
+  margin-bottom: 40px !important;
+}
+.t-h2 {
+  font-family: var(--R-fn) !important;
+  font-size: var(--type-h2-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-h2-lh) !important;
+  color: var(--R-ink) !important;
+  margin-bottom: 32px !important;
+}
+.t-h3 {
+  font-family: var(--R-fn) !important;
+  font-size: var(--type-h3-size) !important;
+  font-weight: 600 !important;
+  line-height: var(--type-h3-lh) !important;
+  color: var(--R-ink) !important;
+  margin-bottom: 10px !important;
+}
+.t-body {
+  font-family: var(--R-fn) !important;
+  font-size: var(--type-body-size) !important;
+  font-weight: 400 !important;
+  line-height: 30px !important;
+  color: var(--R-ink) !important;
+}
+.t-small {
+  font-family: var(--R-fn) !important;
+  font-size: var(--type-sm-size) !important;
+  font-weight: 400 !important;
+  line-height: 22px !important;
+  color: var(--R-ink) !important;
+}
+/* Text opacity levels — use only these three */
+.muted-60  { opacity: 0.60 !important; }
+.muted-40  { opacity: 0.40 !important; }
+/* Global overrides for inline opacity on body/small */
+.t-body[style*="opacity:0.8"],  .t-body[style*="opacity: 0.8"],
+.t-body[style*="opacity:0.75"], .t-body[style*="opacity: 0.75"],
+.t-body[style*="opacity:0.9"],  .t-body[style*="opacity:0.85"],
+.t-body[style*="opacity:0.88"] { opacity: 0.70 !important; }
+.t-small[style*="opacity:0.65"],.t-small[style*="opacity:0.7"],
+.t-small[style*="opacity:0.75"],.t-small[style*="opacity:0.8"] { opacity: 0.60 !important; }
+.t-small[style*="opacity:0.45"],.t-small[style*="opacity:0.4"],
+.t-small[style*="opacity:0.5"] { opacity: 0.40 !important; }
+/* Chinese text: prevent orphan words */
+.t-body, .t-small, .pull-quote p, .t-h1, .t-h2, .t-h3 {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+
+/* ── 6. Unified rule / divider lines ── */
+.rule-line {
+  display: block !important;
+  width: 40px !important;
+  height: 1px !important;
+  background: var(--R-ink) !important;
+  opacity: 0.18 !important;
+  margin: 32px 0 !important;
+}
+.h-rule {
+  border: none !important;
+  border-top: 1px solid var(--R-ink12) !important;
+  margin: 32px 0 !important;
+  opacity: 1 !important;
+}
+
+/* ── 7. Pull quote ── */
+.pull-quote {
+  border-left: 2px solid var(--R-accent) !important;
+  padding: 18px 0 18px 28px !important;
+  margin: 32px 0 !important;
+  background: transparent !important;
+}
+.pull-quote p {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: 19px !important;
+  font-style: italic !important;
+  line-height: 34px !important;
+  color: var(--R-ink) !important;
+  opacity: 0.80 !important;
+}
+
+/* ── 8. Stat cards ── */
+.stat-card {
+  padding: 28px 0 28px 0 !important;
+  border-top: 1px solid var(--R-ink12) !important;
+  border-left: none !important;
+  background: transparent !important;
+}
+.stat-card .stat-num {
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  line-height: 60px !important;
+  letter-spacing: -0.03em !important;
+  color: var(--R-accent) !important;
+  display: block !important;
+}
+.stat-card .stat-unit {
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  color: var(--R-accent) !important;
+  opacity: 0.70 !important;
+  margin-left: 3px !important;
+}
+.stat-card .stat-label {
+  font-size: 13px !important;
+  line-height: 21px !important;
+  margin-top: 12px !important;
+  color: var(--R-ink) !important;
+  opacity: 0.52 !important;
+}
+
+/* ── 9. Step items ── */
+.step-item {
+  display: flex !important;
+  gap: 28px !important;
+  align-items: flex-start !important;
+  padding: 20px 0 !important;
+  border-top: 1px solid var(--R-ink12) !important;
+  background: transparent !important;
+  transition: background 0.16s ease !important;
+}
+.step-item:hover { background: var(--R-accent08) !important; padding-left: 8px; padding-right: 8px; margin-left: -8px; margin-right: -8px; }
+.step-num {
+  font-size: 11px !important;
+  letter-spacing: 0.16em !important;
+  opacity: 0.30 !important;
+  color: var(--R-ink) !important;
+  padding-top: 5px !important;
+  min-width: 28px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ── 10. Story cards ── */
+.story-card {
+  padding: 32px !important;
+  border: 1px solid var(--R-ink12) !important;
+  border-radius: var(--R-radius) !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+}
+.story-card:hover {
+  border-color: rgba(26,24,22,0.22) !important;
+  box-shadow: 0 8px 28px rgba(26,24,22,0.07) !important;
+  transform: translateY(-3px) !important;
+}
+.story-tag {
+  font-size: 10px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--R-ink) !important;
+  opacity: 0.36 !important;
+}
+
+/* ── 11. Data table ── */
+.data-table { border-collapse: collapse !important; width: 100% !important; }
+.data-table th {
+  font-size: 10px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  text-align: left !important;
+  padding: 10px 16px !important;
+  border-bottom: 1px solid var(--R-ink12) !important;
+  opacity: 0.40 !important;
+  font-weight: 500 !important;
+  color: var(--R-ink) !important;
+}
+.data-table td {
+  font-size: 14px !important;
+  line-height: 24px !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--R-ink12) !important;
+  color: var(--R-ink) !important;
+  opacity: 0.78 !important;
+}
+.data-table tr:last-child td { border-bottom: none !important; }
+.data-table tbody tr { transition: background 0.14s ease !important; }
+.data-table tbody tr:hover { background: var(--R-accent08) !important; }
+/* accent on "tree" column */
+.data-table td[style*="color:var(--accent)"] { color: var(--R-accent) !important; opacity: 1 !important; font-weight: 500 !important; }
+
+/* ── 12. SDG dimension cards ── */
+[style*="border:1px solid var(--line)"] {
+  border: 1px solid var(--R-ink12) !important;
+  border-radius: var(--R-radius) !important;
+  padding: 24px !important;
+  transition: border-color 0.18s, box-shadow 0.18s !important;
+}
+[style*="border:1px solid var(--line)"]:hover {
+  border-color: rgba(26,24,22,0.20) !important;
+  box-shadow: 0 4px 16px rgba(26,24,22,0.05) !important;
+}
+/* Category labels inside SDG cards */
+[style*="border:1px solid var(--line)"] span[style*="letter-spacing"] {
+  font-size: 10px !important;
+  color: var(--R-accent) !important;
+  opacity: 0.75 !important;
+  letter-spacing: 0.20em !important;
+}
+
+/* ── 13. Healing / accent-bg cards ── */
+[style*="background:rgba(74,124,89,0.06)"] {
+  background: var(--R-accent08) !important;
+  border-left-color: var(--R-accent) !important;
+  border-radius: 0 var(--R-radius) var(--R-radius) 0 !important;
+  padding: 20px 24px !important;
+  transition: background 0.18s, transform 0.18s !important;
+}
+[style*="background:rgba(74,124,89,0.06)"]:hover {
+  background: rgba(45,97,71,0.11) !important;
+  transform: translateX(3px) !important;
+}
+/* pull-quote inside page 8 */
+.pull-quote[style*="border-left-color:var(--forest)"] {
+  border-left-color: var(--R-accent) !important;
+}
+
+/* ── 14. Policy: country header & accent borders ── */
+.country-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 20px;
+  margin-bottom: 20px;
+  border-top: 1.5px solid var(--R-accent);
+}
+.country-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 22px;
+  border: 1px solid var(--R-ink12);
+  font-family: var(--R-fn);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--R-ink);
+  opacity: 0.55;
+  flex-shrink: 0;
+  border-radius: var(--R-radius);
+}
+/* override the old blue-accent top borders on policy section */
+[style*="border-top:2px solid var(--indigo2)"],
+[style*="border-top:2px solid var(--indigo3)"] {
+  border-top-color: var(--R-ink12) !important;
+  border-top-width: 1px !important;
+}
+
+/* ── 15. Interactive enter button ── */
+a.interactive-enter {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-family: var(--R-fn) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;
+  color: var(--R-ink) !important;
+  text-decoration: none !important;
+  padding: 16px 36px !important;
+  border: 1px solid var(--R-ink12) !important;
+  border-radius: var(--R-radius) !important;
+  transition: border-color 0.2s ease, background 0.2s ease !important;
+  background: transparent !important;
+}
+a.interactive-enter:hover {
+  border-color: rgba(26,24,22,0.25) !important;
+  background: var(--R-accent08) !important;
+}
+a.interactive-enter:active { transform: scale(0.99) !important; }
+
+/* ── 16. Cover CTA ── */
+.cover-cta-btn::before {
+  border: 1px solid rgba(42,54,96,0.28) !important;
+}
+.cover-cta-btn:hover::before { border-color: rgba(42,54,96,0.55) !important; }
+.cta-arrow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--indigo3);
+}
+.cover-cta-btn:hover .cta-arrow { opacity: 0.50 !important; transform: translateY(0) !important; }
+
+/* ── 17. Grid & spacing cleanup ── */
+.grid-4 { gap: 0 !important; } /* stat cards: no gap, use border instead */
+.stat-card:not(:last-child) { margin-right: 48px; }
+@media (max-width: 900px) { .stat-card:not(:last-child) { margin-right: 0; margin-bottom: 0; } }
+.grid-3 { gap: 40px !important; }
+
+/* ── 18. Page inner padding ── */
+.page-inner {
+  padding-left:  clamp(40px, 9vw, 128px) !important;
+  padding-right: clamp(40px, 9vw, 128px) !important;
+  padding-bottom: 56px !important;
+}
+
+/* ── 19. KB hint toast ── */
+#kb-hint {
+  font-size: 11px !important;
+  letter-spacing: 0.12em !important;
+  background: var(--R-ink) !important;
+  color: var(--R-bg) !important;
+  padding: 9px 22px !important;
+  border-radius: var(--R-radius) !important;
+}
+
+/* ── 20. Responsive ── */
+@media (max-width: 768px) {
+  .grid-4 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0 !important; }
+  .stat-card:not(:last-child) { margin-right: 0 !important; }
+}
+@media (max-width: 520px) {
+  .grid-4 { grid-template-columns: 1fr !important; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="top-nav" id="topNav" role="navigation" aria-label="Global navigation">
+  <div class="brand" aria-label="Site title">
+    <span class="brand-mark">SDG 03</span>
+    <span class="brand-title">归 · 树葬与生命的告别</span>
+  </div>
+  <nav aria-label="Sections">
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#page-1" data-page="1">首页</a></li>
+      <li><a href="#page-2" data-page="2">导览</a></li>
+      <li><a href="#page-3" data-page="3">互动选择</a></li>
+      <li><a href="#page-7" data-page="7">数据</a></li>
+      <li><a href="#page-11" data-page="11">指南</a></li>
+      <li><a href="#page-12" data-page="12">故事</a></li>
+      <li><a href="#page-13" data-page="13">结语</a></li>
+    </ul>
+  </nav>
+</header>
+<div class="progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+<ul class="side-nav" id="sideNav" aria-label="Page navigation">
+  <li><button class="side-dot active" data-page="1" aria-label="Page 1 Cover"></button></li>
+  <li><button class="side-dot" data-page="2" aria-label="Page 2"></button></li>
+  <li><button class="side-dot" data-page="3" aria-label="Page 3 互动"></button></li>
+  <li><button class="side-dot" data-page="4" aria-label="Page 4"></button></li>
+  <li><button class="side-dot" data-page="5" aria-label="Page 5"></button></li>
+  <li><button class="side-dot" data-page="6" aria-label="Page 6"></button></li>
+  <li><button class="side-dot" data-page="7" aria-label="Page 7"></button></li>
+  <li><button class="side-dot" data-page="8" aria-label="Page 8"></button></li>
+  <li><button class="side-dot" data-page="9" aria-label="Page 9"></button></li>
+  <li><button class="side-dot" data-page="10" aria-label="Page 10"></button></li>
+  <li><button class="side-dot" data-page="11" aria-label="Page 11"></button></li>
+  <li><button class="side-dot" data-page="12" aria-label="Page 12"></button></li>
+  <li><button class="side-dot" data-page="13" aria-label="Page 13"></button></li>
+</ul>
+
+
+<section class="page cover-page" id="page-1" data-page="1" aria-label="封面">
+  <div id="seasonOverlay" class="cover-season-overlay" aria-hidden="true"></div>
+  <div class="cover-bg"></div>
+  <div class="cover-texture"></div>
+
+  <div class="horizon-band horizon-1"></div>
+  <div class="horizon-band horizon-2"></div>
+  <div class="horizon-band horizon-3"></div>
+  <div class="cover-water"></div>
+
+  <!-- Tree SVG (animated) -->
+  <div class="tree-wrap" aria-hidden="true">
+<svg id="tree-canvas" viewBox="0 0 580 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="inkBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <radialGradient id="groundGrad" cx="50%" cy="100%" r="50%">
+      <stop offset="0%" stop-color="#6a7f6a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#6a7f6a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="290" cy="610" rx="120" ry="12" fill="url(#groundGrad)"/>
+
+  <!-- TRUNK (always visible, drawn with ink-wash feel) -->
+  <g id="trunk-group" filter="url(#inkBlur)">
+    <!-- Main trunk -->
+    <path id="trunk-main"
+      d="M290 610 C289 580 288 550 287 520 C286 490 285 465 286 440 C287 420 289 405 290 390"
+      stroke="#3d2e1a" stroke-width="7" stroke-linecap="round" fill="none"
+      stroke-dasharray="230" stroke-dashoffset="230"
+      style="transition: stroke-dashoffset 0s"/>
+
+    <!-- Lower branches -->
+    <path id="branch-l1"
+      d="M288 540 C278 530 262 518 245 508 C232 500 220 496 208 492"
+      stroke="#3d2e1a" stroke-width="3.5" stroke-linecap="round" fill="none"
+      stroke-dasharray="90" stroke-dashoffset="90"/>
+    <path id="branch-r1"
+      d="M287 555 C298 542 316 528 332 518 C344 510 356 505 370 502"
+      stroke="#3d2e1a" stroke-width="3.5" stroke-linecap="round" fill="none"
+      stroke-dasharray="90" stroke-dashoffset="90"/>
+
+    <!-- Mid branches -->
+    <path id="branch-l2"
+      d="M288 490 C275 478 258 462 238 450 C224 442 210 436 194 432"
+      stroke="#3d2e1a" stroke-width="3" stroke-linecap="round" fill="none"
+      stroke-dasharray="105" stroke-dashoffset="105"/>
+    <path id="branch-r2"
+      d="M289 478 C303 464 320 450 338 440 C352 432 366 426 382 422"
+      stroke="#3d2e1a" stroke-width="3" stroke-linecap="round" fill="none"
+      stroke-dasharray="105" stroke-dashoffset="105"/>
+
+    <!-- Upper branches -->
+    <path id="branch-l3"
+      d="M289 430 C278 415 262 398 244 384 C230 374 216 366 200 360"
+      stroke="#3d2e1a" stroke-width="2.5" stroke-linecap="round" fill="none"
+      stroke-dasharray="100" stroke-dashoffset="100"/>
+    <path id="branch-r3"
+      d="M290 420 C302 405 318 390 336 378 C350 368 366 360 382 354"
+      stroke="#3d2e1a" stroke-width="2.5" stroke-linecap="round" fill="none"
+      stroke-dasharray="100" stroke-dashoffset="100"/>
+
+    <!-- Fine upper branches -->
+    <path id="branch-tl1"
+      d="M285 400 C274 386 260 370 244 358 C232 350 220 344 208 340"
+      stroke="#3d2e1a" stroke-width="1.8" stroke-linecap="round" fill="none"
+      stroke-dasharray="85" stroke-dashoffset="85"/>
+    <path id="branch-tr1"
+      d="M292 392 C304 377 318 361 334 350 C346 342 358 336 372 332"
+      stroke="#3d2e1a" stroke-width="1.8" stroke-linecap="round" fill="none"
+      stroke-dasharray="85" stroke-dashoffset="85"/>
+    <path id="branch-tc"
+      d="M290 390 C288 370 286 350 284 330 C283 318 282 308 283 298"
+      stroke="#3d2e1a" stroke-width="2" stroke-linecap="round" fill="none"
+      stroke-dasharray="95" stroke-dashoffset="95"/>
+
+    <!-- Finest tip branches -->
+    <path id="twig-l1"
+      d="M208 340 C198 332 184 322 170 314"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="45" stroke-dashoffset="45"/>
+    <path id="twig-l2"
+      d="M208 340 C200 326 194 310 190 296"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+    <path id="twig-r1"
+      d="M372 332 C382 322 396 312 410 306"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="45" stroke-dashoffset="45"/>
+    <path id="twig-r2"
+      d="M372 332 C378 316 382 300 382 286"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+    <path id="twig-c1"
+      d="M283 298 C276 284 270 268 266 254"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+    <path id="twig-c2"
+      d="M283 298 C292 282 300 266 306 252"
+      stroke="#3d2e1a" stroke-width="1.2" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+    <path id="twig-c3"
+      d="M200 360 C190 348 180 334 174 318"
+      stroke="#3d2e1a" stroke-width="1.0" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+    <path id="twig-c4"
+      d="M382 354 C392 340 402 326 408 310"
+      stroke="#3d2e1a" stroke-width="1.0" stroke-linecap="round" fill="none"
+      stroke-dasharray="50" stroke-dashoffset="50"/>
+  </g>
+
+  <!-- FOLIAGE GROUPS (season-dependent) -->
+  <!-- Spring buds (small, pale pink/green dots) -->
+  <g id="foliage-spring" opacity="0">
+    <circle cx="208" cy="340" r="28" fill="rgba(200,180,190,0.45)" filter="url(#softBlur)"/>
+    <circle cx="170" cy="314" r="20" fill="rgba(195,175,185,0.40)" filter="url(#softBlur)"/>
+    <circle cx="190" cy="296" r="18" fill="rgba(195,175,185,0.38)" filter="url(#softBlur)"/>
+    <circle cx="372" cy="332" r="28" fill="rgba(200,180,190,0.45)" filter="url(#softBlur)"/>
+    <circle cx="410" cy="306" r="20" fill="rgba(195,175,185,0.40)" filter="url(#softBlur)"/>
+    <circle cx="382" cy="286" r="18" fill="rgba(195,175,185,0.38)" filter="url(#softBlur)"/>
+    <circle cx="266" cy="254" r="22" fill="rgba(200,180,190,0.42)" filter="url(#softBlur)"/>
+    <circle cx="306" cy="252" r="22" fill="rgba(200,180,190,0.42)" filter="url(#softBlur)"/>
+    <circle cx="174" cy="318" r="16" fill="rgba(190,210,175,0.35)" filter="url(#softBlur)"/>
+    <circle cx="408" cy="310" r="16" fill="rgba(190,210,175,0.35)" filter="url(#softBlur)"/>
+    <!-- Trunk visible through spring -->
+    <circle cx="200" cy="360" r="24" fill="rgba(185,205,170,0.38)" filter="url(#softBlur)"/>
+    <circle cx="382" cy="354" r="24" fill="rgba(185,205,170,0.38)" filter="url(#softBlur)"/>
+    <circle cx="283" cy="298" r="30" fill="rgba(195,175,185,0.40)" filter="url(#softBlur)"/>
+    <!-- Light foliage overall -->
+    <ellipse cx="290" cy="350" rx="130" ry="90" fill="rgba(195,215,180,0.18)" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Summer canopy (full, deep green) -->
+  <g id="foliage-summer" opacity="0">
+    <ellipse cx="290" cy="360" rx="195" ry="140" fill="rgba(72,102,72,0.55)" filter="url(#softBlur)"/>
+    <ellipse cx="220" cy="340" rx="110" ry="85" fill="rgba(60,90,62,0.60)" filter="url(#softBlur)"/>
+    <ellipse cx="360" cy="340" rx="110" ry="85" fill="rgba(60,90,62,0.60)" filter="url(#softBlur)"/>
+    <ellipse cx="290" cy="300" rx="90" ry="75" fill="rgba(50,82,54,0.65)" filter="url(#softBlur)"/>
+    <ellipse cx="200" cy="310" rx="70" ry="60" fill="rgba(56,88,58,0.58)" filter="url(#softBlur)"/>
+    <ellipse cx="380" cy="305" rx="70" ry="60" fill="rgba(56,88,58,0.58)" filter="url(#softBlur)"/>
+    <ellipse cx="290" cy="260" rx="60" ry="50" fill="rgba(48,80,52,0.62)" filter="url(#softBlur)"/>
+    <!-- Top crown -->
+    <ellipse cx="285" cy="250" rx="45" ry="40" fill="rgba(44,74,48,0.68)" filter="url(#softBlur)"/>
+    <!-- Light scatter -->
+    <ellipse cx="240" cy="295" rx="40" ry="32" fill="rgba(90,128,80,0.35)" filter="url(#softBlur)"/>
+    <ellipse cx="340" cy="290" rx="40" ry="32" fill="rgba(90,128,80,0.35)" filter="url(#softBlur)"/>
+    <ellipse cx="290" cy="390" rx="80" ry="30" fill="rgba(52,84,55,0.40)" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Autumn canopy (amber, rust, gold) -->
+  <g id="foliage-autumn" opacity="0">
+    <ellipse cx="290" cy="360" rx="190" ry="135" fill="rgba(162,102,50,0.50)" filter="url(#softBlur)"/>
+    <ellipse cx="220" cy="338" rx="108" ry="82" fill="rgba(140,82,40,0.55)" filter="url(#softBlur)"/>
+    <ellipse cx="360" cy="338" rx="108" ry="82" fill="rgba(160,98,42,0.55)" filter="url(#softBlur)"/>
+    <ellipse cx="290" cy="298" rx="88" ry="72" fill="rgba(178,118,48,0.60)" filter="url(#softBlur)"/>
+    <ellipse cx="200" cy="308" rx="68" ry="58" fill="rgba(130,78,38,0.55)" filter="url(#softBlur)"/>
+    <ellipse cx="380" cy="303" rx="68" ry="58" fill="rgba(148,90,40,0.55)" filter="url(#softBlur)"/>
+    <!-- Gold highlights -->
+    <ellipse cx="250" cy="310" rx="50" ry="40" fill="rgba(198,158,70,0.40)" filter="url(#softBlur)"/>
+    <ellipse cx="330" cy="305" rx="50" ry="40" fill="rgba(188,148,60,0.40)" filter="url(#softBlur)"/>
+    <ellipse cx="290" cy="260" rx="58" ry="48" fill="rgba(172,122,52,0.58)" filter="url(#softBlur)"/>
+    <ellipse cx="285" cy="248" rx="42" ry="36" fill="rgba(160,108,46,0.62)" filter="url(#softBlur)"/>
+    <!-- Sparse falling leaves suggestion -->
+    <ellipse cx="290" cy="395" rx="75" ry="25" fill="rgba(148,90,40,0.35)" filter="url(#softBlur)"/>
+  </g>
+
+  <!-- Winter bare branches (no extra foliage, just slight frost effect) -->
+  <g id="foliage-winter" opacity="0">
+    <ellipse cx="290" cy="330" rx="160" ry="100" fill="rgba(180,190,210,0.08)" filter="url(#softBlur)"/>
+  </g>
+
+</svg>
+  </div>
+
+  <!-- Tree Reflection -->
+  <div class="tree-reflect-wrap" aria-hidden="true">
+<svg id="tree-reflection" viewBox="0 0 580 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="reflectBlur">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <linearGradient id="reflectFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="reflectMask">
+      <rect width="580" height="240" fill="url(#reflectFade)"/>
+    </mask>
+  </defs>
+  <g mask="url(#reflectMask)" filter="url(#reflectBlur)">
+    <!-- Reflected trunk -->
+    <path d="M290 0 C289 30 288 60 287 90 C286 120 285 145 286 170 C287 190 289 205 290 220"
+      stroke="#3d2e1a" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <path d="M288 70 C278 82 262 94 245 104 C232 112 220 116 208 120"
+      stroke="#3d2e1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+    <path d="M287 55 C298 70 316 84 332 94 C344 102 356 107 370 110"
+      stroke="#3d2e1a" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+    <path d="M288 120 C275 134 258 150 238 162 C224 170 210 176 194 180"
+      stroke="#3d2e1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+    <path d="M289 134 C303 148 320 162 338 172 C352 180 366 186 382 190"
+      stroke="#3d2e1a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+    <!-- Summer reflection foliage -->
+    <ellipse id="reflect-summer" cx="290" cy="60" rx="160" ry="90" fill="rgba(52,84,55,0.25)" opacity="0"/>
+    <!-- Autumn reflection foliage -->
+    <ellipse id="reflect-autumn" cx="290" cy="60" rx="160" ry="90" fill="rgba(148,90,40,0.20)" opacity="0"/>
+    <!-- Spring reflection foliage -->
+    <ellipse id="reflect-spring" cx="290" cy="60" rx="140" ry="70" fill="rgba(185,165,175,0.18)" opacity="0"/>
+  </g>
+</svg>
+  </div>
+
+  <!-- Publication meta — top left -->
+  <div class="pub-meta">
+    <div class="pub-series">United Nations · SDG 03 · Digital Publication</div>
+    <div class="pub-title-zh">归 · 树葬与生命的告别</div>
+    <div class="pub-title-en">On Return — Tree Burial and the Art of Farewell</div>
+    <div class="pub-divider"></div>
+    <div class="pub-sdg">Good Health &amp; Well-Being · 良好健康与社会福利</div>
+  </div>
+
+  <!-- Season indicator — top right -->
+  <div class="season-indicator">
+    <div class="season-label" id="seasonZh">冬</div>
+    <div class="season-en" id="seasonEn">Winter</div>
+  </div>
+
+  <!-- CTA — lower centre, within first viewport -->
+  <div class="cover-cta-wrap">
+    <div class="cover-cta-ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-dot"></div>
+      <div class="ornament-line"></div>
+    </div>
+    <button class="cover-cta-btn" onclick="handleRead()" type="button">
+      <span class="cta-zh">开始探索</span>
+      <span class="cta-en">Start Exploring</span>
+      <span class="cta-arrow"><svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+    </button>
+  </div>
+
+  <!-- Bottom corners -->
+</section>
+
+
+<section class="page page-bg-b" id="page-2" data-page="2">
+  <div class="page-inner">
+    <div class="grid-asymm">
+      <div>
+        <span class="chap-no">Ch.01 · 序言</span>
+        <h1 class="t-h1" style="letter-spacing:-0.02em">自然的<br>告别之道</h1>
+        <span class="rule-line"></span>
+        <p class="t-body" style="max-width:420px;opacity:0.8">
+          每一次告别，都是一次回归。当生命走到终点，<br>我们如何以最温柔的方式与自然重新连结？<br>树葬不只是一种埋葬方式，更是关于<br>生死、自然与传承的生命哲学。
+        </p>
+      </div>
+      <div>
+        <div class="pull-quote">
+          <p>"凡我所爱，皆以某种形式永存于世。"</p>
+        </div>
+        <hr class="h-rule">
+        <p class="t-body" style="opacity:0.75;line-height:32px">
+          本刊循七个维度记录树葬的全球实践：历史溯源、<br>生态意义、心理疗愈、政策动向与亲历者叙事，<br>并探讨其与联合国 SDG 03 的内在关联。
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-3" data-page="3">
+  <div class="page-inner">
+    <span class="chap-no">Ch.02 · 互动延伸</span>
+    <h1 class="t-h1" style="margin-bottom:var(--s3)">生命的归宿<br>告别方式选择</h1>
+    <span class="rule-line"></span>
+    <p class="t-body" style="max-width:520px;opacity:0.88;margin-bottom:var(--s5)">
+      火葬、土葬、海葬与树葬——四种告别方式背后，<br>是截然不同的生态成本与情感逻辑。<br>这一延伸体验邀请你在场景叙事中做出选择，<br>并与本刊后续各章对照参阅。
+    </p>
+    <a class="interactive-enter" href="最新版.html">打开互动体验</a>
+  </div>
+</section>
+
+<section class="page page-bg-b" id="page-4" data-page="4">
+  <div class="page-inner">
+    <span class="chap-no">Ch.03 · 背景</span>
+    <h1 class="t-h1">传统丧葬<br>与自然的距离</h1>
+    <div class="grid-2" style="gap:var(--s8)">
+      <div>
+        <p class="t-body" style="opacity:0.8;margin-bottom:var(--s3)">
+          丧葬方式是文明与自然关系的缩影。<br>土葬在中华文明中延续数千年，"入土为安"<br>背后是深层的伦理秩序；火葬则以更简洁<br>的形式使肉身完成物质归还。
+        </p>
+        <p class="t-body" style="opacity:0.75">
+          然而，当代城市化对两者均构成系统性压力：<br>可用墓地持续收缩，化学防腐与混凝土棺椁<br>带来的污染至今缺乏有效管控。
+        </p>
+      </div>
+      <div>
+        <div class="step-item">
+          <span class="step-num t-small">01</span>
+          <div>
+            <p class="t-h3">土葬</p>
+            <p class="t-small" style="opacity:0.65">传统棺木入土，需占用大量永久性土地资源，<br>中国年均新增墓地约 8 万亩。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num t-small">02</span>
+          <div>
+            <p class="t-h3">火葬</p>
+            <p class="t-small" style="opacity:0.65">骨灰撒入骨灰盒或安葬于骨灰楼，<br>中国火葬率已超 55%，<br>但后续安置仍面临压力。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num t-small">03</span>
+          <div>
+            <p class="t-h3">生态葬的兴起</p>
+            <p class="t-small" style="opacity:0.65">树葬、花葬、海葬等绿色殡葬方式应运而生，<br>将遗体或骨灰融入自然生态系统。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-5" data-page="5">
+  <div class="page-inner">
+    <div class="grid-asymm-rev" style="align-items:start">
+      <div>
+        <span class="chap-no">Ch.04 · 溯源</span>
+        <h1 class="t-h1">树葬的<br>起源与演变</h1>
+        <span class="rule-line"></span>
+        <p class="t-body" style="opacity:0.8;margin-bottom:var(--s3)">
+          树葬并非当代发明。北美、东南亚及部分<br>非洲原住民族历来拥有将逝者与树木相连<br>的仪式传统——树既是守护者，<br>也是生命能量的归宿。
+        </p>
+        <p class="t-body" style="opacity:0.75">
+          现代树葬的系统性实践始于 1990 年代英国。<br>环保先驱 Ken West 在卡莱尔建立首个生态葬地，<br>将骨灰以可降解容器盛放，<br>与树苗共植于指定林地。
+        </p>
+      </div>
+      <div>
+        <div style="display:grid;grid-template-rows:repeat(3,auto);gap:var(--s4)">
+          <div style="border-top:1px solid rgba(26,24,22,0.10);padding-top:18px">
+            <span class="t-small" style="opacity:0.45;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:var(--s1)">1990s</span>
+            <p class="t-h3">英国卡莱尔</p>
+            <p class="t-small" style="opacity:0.65">Ken West 建立首个现代树葬公园，<br>将骨灰与苗木共植，开创欧洲生态葬先例。</p>
+          </div>
+          <div style="border-top:1px solid rgba(28,26,22,0.15);padding-top:var(--s2)">
+            <span class="t-small" style="opacity:0.45;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:var(--s1)">2000s</span>
+            <p class="t-h3">全球扩展</p>
+            <p class="t-small" style="opacity:0.65">德国、美国、澳大利亚相继建立生态纪念林，<br>树葬形式多元化。</p>
+          </div>
+          <div style="border-top:1px solid rgba(28,26,22,0.15);padding-top:var(--s2)">
+            <span class="t-small" style="opacity:0.45;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:var(--s1)">2010s–Now</span>
+            <p class="t-h3">中国政策推动</p>
+            <p class="t-small" style="opacity:0.65">民政部出台绿色殡葬指导意见，<br>各省市相继建立树葬纪念林，补贴推广。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-b" id="page-6" data-page="6">
+  <div class="page-inner">
+    <span class="chap-no">Ch.05 · 使命</span>
+    <div class="grid-asymm">
+      <div>
+        <h1 class="t-h1">可持续发展 SDG 03</h1>
+        <span class="rule-line"></span>
+        <p class="t-body" style="line-height:32px;opacity:0.9">
+          SDG 03 致力于"在所有年龄段确保健康<br>生活并促进福祉"。树葬从哀伤心理、<br>公共卫生与社区空间三个维度，<br>同时回应这一目标的不同子项。
+        </p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)">
+        <div style="padding:var(--s3);border:1px solid var(--line)">
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;color:var(--accent);display:block;margin-bottom:var(--s2)">Mental Health</span>
+          <p class="t-h3" style="margin-bottom:var(--s2)">心理疗愈</p>
+          <p class="t-small" style="opacity:0.8;line-height:20px">树葬的生命循环叙事帮助家属重建意义感，<br>降低复杂性哀伤风险。</p>
+        </div>
+        <div style="padding:var(--s3);border:1px solid var(--line)">
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;color:var(--accent);display:block;margin-bottom:var(--s2)">Environment</span>
+          <p class="t-h3" style="margin-bottom:var(--s2)">生态修复</p>
+          <p class="t-small" style="opacity:0.8;line-height:20px">减少墓地用地压力，骨灰为土壤提供矿物质，<br>支持生物多样性恢复。</p>
+        </div>
+        <div style="padding:var(--s3);border:1px solid var(--line)">
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;color:var(--accent);display:block;margin-bottom:var(--s2)">Community</span>
+          <p class="t-h3" style="margin-bottom:var(--s2)">社区联结</p>
+          <p class="t-small" style="opacity:0.8;line-height:20px">纪念树林成为公共绿地，<br>为社区提供生态休憩与哀伤支持空间。</p>
+        </div>
+        <div style="padding:var(--s3);border:1px solid var(--line)">
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;opacity:0.5;color:var(--accent);display:block;margin-bottom:var(--s2)">Policy</span>
+          <p class="t-h3" style="margin-bottom:var(--s2)">政策驱动</p>
+          <p class="t-small" style="opacity:0.8;line-height:20px">绿色殡葬纳入国家健康城市建设指标，<br>推动系统性政策创新。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-7" data-page="7">
+  <div class="page-inner">
+    <span class="chap-no">Ch.06 · 证据</span>
+    <h1 class="t-h1" style="margin-bottom:var(--s5)">关键数据</h1>
+    <div class="grid-4" style="gap:var(--s3)">
+      <div class="stat-card" style="border-top-color:var(--accent)">
+        <span class="stat-value"><span class="stat-num t-num" id="cnt1">0</span><span class="stat-unit">%</span></span>
+        <p class="stat-label">中国城市居民愿意考虑绿色殡葬的比例（2023）</p>
+      </div>
+      <div class="stat-card" style="border-top-color:var(--accent)">
+        <span class="stat-value"><span class="stat-num t-num" id="cnt2">0</span><span class="stat-unit">万</span></span>
+        <p class="stat-label">中国每年因传统土葬新增占地，单位：万亩</p>
+      </div>
+      <div class="stat-card" style="border-top-color:var(--accent)">
+        <span class="stat-value"><span class="stat-num t-num" id="cnt3">0</span><span class="stat-unit">%</span></span>
+        <p class="stat-label">树葬家属报告哀伤疗愈效果显著改善（研究数据）</p>
+      </div>
+      <div class="stat-card" style="border-top-color:var(--accent)">
+        <span class="stat-value"><span class="stat-num t-num" id="cnt4">0</span><span class="stat-unit">+</span></span>
+        <p class="stat-label">全球已建立认证生态葬体系的国家或地区</p>
+      </div>
+    </div>
+    <hr class="h-rule" style="margin:var(--s5) 0 var(--s4)">
+    <div class="grid-3" style="gap:var(--s6)">
+      <div>
+        <p class="t-small" style="letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px;opacity:0.42">Carbon Footprint</p>
+        <p class="t-body" style="line-height:24px">传统土葬每座墓地碳足迹约为树葬的<br><strong style="color:var(--accent)">12 倍</strong>，主要来源于混凝土、维护。</p>
+      </div>
+      <div>
+        <p class="t-small" style="letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px;opacity:0.42">Land Saving</p>
+        <p class="t-body" style="line-height:24px">一片 10 亩树葬纪念林可容纳约<br><strong style="color:var(--accent)">3,000</strong> 位逝者，<br>同面积传统墓地仅约 300 座。</p>
+      </div>
+      <div>
+        <p class="t-small" style="letter-spacing:0.16em;text-transform:uppercase;margin-bottom:10px;opacity:0.42">Policy Target</p>
+        <p class="t-body" style="line-height:24px">中国民政部目标：2030 年绿色殡葬<br>比例达到 <strong style="color:var(--accent)">60%</strong>，<br>树葬为核心推广方式之一。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-b" id="page-8" data-page="8">
+  <div class="page-inner">
+    <span class="chap-no">Ch.07 · 疗愈</span>
+    <div class="grid-asymm-rev">
+      <div>
+        <h1 class="t-h1">与自然同行<br>的哀伤疗愈</h1>
+        <span class="rule-line" style="background:var(--forest)"></span>
+        <p class="t-body" style="opacity:0.8;margin-bottom:var(--s3)">
+          失去至亲是人类最复杂的心理经历之一。<br>葬礼仪式的形式深刻影响着哀悼者的情绪处理。<br>树葬以"生命延续"的叙事逻辑，<br>为哀伤家庭提供意义重建的心理框架。
+        </p>
+        <div class="pull-quote" style="border-left-color:var(--forest)">
+          <p style="font-size:17px;line-height:32px">"每当我走近那棵树，我感到她仍在那里，<br>以另一种方式生长着。"</p>
+        </div>
+        <p class="t-small" style="opacity:0.5;margin-top:var(--s1)">— 北京树葬参与者访谈，2025</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--s3)">
+        <div style="padding:var(--s3) var(--s3);background:rgba(74,124,89,0.06);border-left:2px solid var(--forest)">
+          <p class="t-h3">意义重建</p>
+          <p class="t-small" style="opacity:0.7;margin-top:var(--s1);line-height:20px">树木的成长为哀悼者提供可见的"延续感"，<br>有效缓解"终结性失落"带来的创伤。</p>
+        </div>
+        <div style="background:rgba(74,124,89,0.06);border-left:2px solid var(--R-accent)">
+          <p class="t-h3">自然接触</p>
+          <p class="t-small" style="opacity:0.7;margin-top:var(--s1);line-height:20px">森林环境降低皮质醇水平，减轻焦虑症状；<br>定期探访纪念树有助于建立健康的哀伤节奏。</p>
+        </div>
+        <div style="padding:var(--s3) var(--s3);background:rgba(74,124,89,0.06);border-left:2px solid var(--forest)">
+          <p class="t-h3">仪式感的保留</p>
+          <p class="t-small" style="opacity:0.7;margin-top:var(--s1);line-height:20px">植树、浇水、驻足——这些简单行为<br>构成持续性哀悼仪式，<br>填补传统葬礼后的"仪式真空"。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-9" data-page="9">
+  <div class="page-inner">
+    <span class="chap-no">Ch.08 · 生态</span>
+    <div class="grid-asymm">
+      <div>
+        <h1 class="t-h1">归于土地的<br>生态循环</h1>
+        <span class="rule-line" style="background:var(--earth2);opacity:0.5;height:1px;display:block;width:40px;margin:var(--s3) 0"></span>
+        <p class="t-body" style="line-height:32px;margin-bottom:var(--s3);opacity:0.9">
+          树葬将人体物质重新纳入自然循环。<br>骨灰中的钙、磷、钾缓慢释放为土壤矿质，<br>助力根系生长与地下真菌网络形成。
+        </p>
+        <p class="t-body" style="line-height:32px;opacity:0.85">
+          纪念树林同时承担城市绿色基础设施的职能。<br>多座城市已将生态葬地纳入碳中和规划，<br>使其成为生物多样性廊道的组成部分。
+        </p>
+      </div>
+      <div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th>传统墓葬</th>
+              <th>树葬</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-small">土地占用</td>
+              <td class="t-small" style="opacity:0.65">4–6 ㎡ / 人</td>
+              <td class="t-small" style="color:var(--accent)">0.5–1 ㎡ / 人</td>
+            </tr>
+            <tr>
+              <td class="t-small">碳排放</td>
+              <td class="t-small" style="opacity:0.65">约 80–120 kg CO₂</td>
+              <td class="t-small" style="color:var(--accent)">负碳（固碳）</td>
+            </tr>
+            <tr>
+              <td class="t-small">水资源</td>
+              <td class="t-small" style="opacity:0.65">高（维护浇灌）</td>
+              <td class="t-small" style="color:var(--accent)">低（自然雨水）</td>
+            </tr>
+            <tr>
+              <td class="t-small">生物多样性</td>
+              <td class="t-small" style="opacity:0.65">影响小</td>
+              <td class="t-small" style="color:var(--accent)">显著促进</td>
+            </tr>
+            <tr>
+              <td class="t-small">化学污染</td>
+              <td class="t-small" style="opacity:0.65">防腐剂渗漏</td>
+              <td class="t-small" style="color:var(--accent)">无</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-b" id="page-10" data-page="10">
+  <div class="page-inner">
+    <span class="chap-no" style="color:var(--indigo3)">Ch.09 · 政策</span>
+    <h1 class="t-h1" style="color:var(--indigo)">全球政策<br>与立法动向</h1>
+    <div class="grid-3" style="gap:var(--s4)">
+      <div>
+        <div style="padding-top:0">
+          <div class="country-header"><span class="country-code">CN</span><p class="t-h3">中国</p></div>
+        </div>
+        <p class="t-small" style="line-height:22px;margin-bottom:16px">民政部《关于推行节地生态安葬的指导意见》<br>（2016）明确推广树葬、花葬等生态方式，<br>并给予家庭补贴。</p>
+        <p class="t-small" style="opacity:0.55">补贴额度：各省 500–3000 元</p>
+      </div>
+      <div>
+        <div style="padding-top:0">
+          <div class="country-header"><span class="country-code">GB</span><p class="t-h3">英国</p></div>
+        </div>
+        <p class="t-small" style="line-height:22px;margin-bottom:16px">自然死亡中心（NDC）认证体系建立，<br>规范天然葬地标准；<br>超过 270 处经认证自然葬地分布全国。</p>
+        <p class="t-small" style="opacity:0.55">认证机构：NDC, 1991–至今</p>
+      </div>
+      <div>
+        <div style="padding-top:0">
+          <div class="country-header"><span class="country-code">DE</span><p class="t-h3">德国</p></div>
+        </div>
+        <p class="t-small" style="line-height:22px;margin-bottom:16px">FriedWald（和平森林）商业模式获得法律授权，<br>在指定国家森林内开展树葬服务，<br>目前超过 60 处。</p>
+        <p class="t-small" style="opacity:0.55">首创：黑森州 FriedWald, 2001</p>
+      </div>
+    </div>
+    <hr class="h-rule" style="border-top-color:rgba(42,54,96,0.12);margin:var(--s4) 0 var(--s3)">
+    <p class="t-small" style="color:var(--ink3);opacity:0.65;max-width:700px;line-height:20px">
+      UNEP 已将生态葬礼纳入 SDG 11 行动框架，<br>与 SDG 03 形成政策协同。<br>多国正试点将纪念树林纳入碳信用核算。
+    </p>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-11" data-page="11">
+  <div class="page-inner">
+    <span class="chap-no">Ch.10 · 实践</span>
+    <div class="grid-asymm">
+      <div>
+        <h1 class="t-h1">如何选择<br>与安排树葬</h1>
+        <span class="rule-line" style="background:var(--brand2);opacity:0.4;height:1px;display:block;width:40px;margin:var(--s3) 0"></span>
+        <p class="t-body" style="line-height:32px;opacity:0.9">
+          从咨询政策到选定树种，树葬的准备通常历时数周。<br>以下是中国多数家庭的通行路径。
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0">
+        <div class="step-item">
+          <span class="step-num t-small">01</span>
+          <div>
+            <p class="t-h3">了解本地政策</p>
+            <p class="t-small" style="opacity:0.75;line-height:20px">联系当地民政局或殡仪馆，<br>咨询所在地区树葬补贴政策与指定林地位置。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num t-small">02</span>
+          <div>
+            <p class="t-h3">选择树种与地点</p>
+            <p class="t-small" style="opacity:0.75;line-height:20px">根据逝者喜好与当地气候，<br>选择松柏、银杏、樱花等适宜树种，<br>确认林地管理协议。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num t-small">03</span>
+          <div>
+            <p class="t-h3">设计仪式</p>
+            <p class="t-small" style="opacity:0.75;line-height:20px">可邀请家人共同参与植树仪式，<br>保留个人纪念物或刻字石牌，<br>创造私人化的告别时刻。</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num t-small">04</span>
+          <div>
+            <p class="t-h3">建立探访传统</p>
+            <p class="t-small" style="opacity:0.75;line-height:20px">将每年的清明、忌日或特别纪念日定为家庭探访日，<br>让"守望这棵树"成为连接代际的记忆仪式。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-b" id="page-12" data-page="12">
+  <div class="page-inner">
+    <span class="chap-no">Ch.11 · 见证</span>
+    <h2 class="t-h2" style="margin-bottom:var(--s4)">他们选择了树葬</h2>
+    <div class="grid-3" style="gap:var(--s3)">
+      <div class="story-card" style="border-color:rgba(28,26,22,0.1)">
+        <span class="story-tag">Beijing · 2021</span>
+        <p class="t-h3">陈奶奶的银杏树</p>
+        <p class="t-small" style="opacity:0.7;line-height:20px">
+          陈家三代人将九十岁的陈奶奶葬于<br>北京朝阳区绿化林，植下一棵银杏幼苗。<br>那里现在每逢秋季金叶铺地。
+        </p>
+        <p class="t-small" style="opacity:0.45;margin-top:var(--s2);font-style:italic">"我们不是失去了她，而是她变成了一道秋天的风景。"</p>
+      </div>
+      <div class="story-card" style="border-color:rgba(28,26,22,0.1)">
+        <span class="story-tag">Hangzhou · 2022</span>
+        <p class="t-h3">父亲的松树</p>
+        <p class="t-small" style="opacity:0.7;line-height:20px">
+          李明在杭州西溪湿地植下一棵马尾松，<br>安葬了因病去世的父亲。父亲生前喜欢爬山，<br>林地是他认为最合适的归宿。
+        </p>
+        <p class="t-small" style="opacity:0.45;margin-top:var(--s2);font-style:italic">"树在，他就在。"</p>
+      </div>
+      <div class="story-card" style="border-color:rgba(28,26,22,0.1)">
+        <span class="story-tag">Chengdu · 2023</span>
+        <p class="t-h3">林间的约定</p>
+        <p class="t-small" style="opacity:0.7;line-height:20px">
+          王阿姨在丈夫去世一年后，<br>于成都郊区林地为二人各植一树——<br>一棵已是纪念树，另一棵留给自己。
+        </p>
+        <p class="t-small" style="opacity:0.45;margin-top:var(--s2);font-style:italic">"总有一天，我们会再在这片林子里相遇。"</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page page-bg-a" id="page-13" data-page="13">
+  <div class="page-inner">
+    <div style="max-width:680px">
+      <span class="chap-no">Ch.12 · 归</span>
+      <h1 class="t-h1" style="margin-bottom:var(--s5)">每一棵树，<br>都是一个故事的<br>延续</h1>
+      <div class="pull-quote" style="border-left-color:var(--accent);margin-bottom:var(--s4)">
+        <p style="font-size:17px;line-height:32px">"归去来兮，田园将芜胡不归。"<br><span style="font-size:13px;opacity:0.6;font-style:normal">— 陶渊明《归去来兮辞》</span></p>
+      </div>
+      <p class="t-body" style="line-height:32px;margin-bottom:var(--s4);opacity:0.9">
+        树葬是对一种古老关系的重新激活——<br>在这种关系里，死亡不是终点，<br>而是物质与记忆的另一种形式。
+      </p>
+      <hr class="h-rule" style="margin:var(--s6) 0 var(--s3)">
+      <div style="display:flex;gap:var(--s6);flex-wrap:wrap">
+        <div>
+          <p class="t-small" style="opacity:0.45;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--s1)">Publication</p>
+          <p class="t-small" style="opacity:0.75">归 · Tree Burial &amp; Farewell</p>
+        </div>
+        <div>
+          <p class="t-small" style="opacity:0.45;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--s1)">Aligned With</p>
+          <p class="t-small" style="opacity:0.75">UN SDG 03 · Good Health &amp; Well-Being</p>
+        </div>
+        <div>
+          <p class="t-small" style="opacity:0.45;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:var(--s1)">Year</p>
+          <p class="t-small" style="opacity:0.75">2026</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+
+function handleRead() {
+  const t = document.getElementById('page-2');
+  if (t) t.scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── Tree animation (season cycle, same as jjh cover) ───
+(function() {
+  const trunkEl = document.getElementById('trunk-main');
+  if (!trunkEl) return;
+
+  const seasons = ['winter','spring','summer','autumn'];
+  const seasonLabels = {
+    winter: ['冬','Winter'],
+    spring: ['春','Spring'],
+    summer: ['夏','Summer'],
+    autumn: ['秋','Autumn']
+  };
+  const overlayColors = {
+    winter: 'rgba(200, 196, 188, 0.05)',
+    spring: 'rgba(210, 200, 190, 0.05)',
+    summer: 'rgba(175, 185, 168, 0.05)',
+    autumn: 'rgba(200, 175, 150, 0.06)'
+  };
+
+  let currentSeason = 0;
+  let seasonTimer = null;
+
+  const branches = [
+    'branch-l1','branch-r1',
+    'branch-l2','branch-r2',
+    'branch-l3','branch-r3',
+    'branch-tl1','branch-tr1','branch-tc',
+    'twig-l1','twig-l2','twig-r1','twig-r2',
+    'twig-c1','twig-c2','twig-c3','twig-c4'
+  ];
+
+  const foliageGroups = {
+    spring: document.getElementById('foliage-spring'),
+    summer: document.getElementById('foliage-summer'),
+    autumn: document.getElementById('foliage-autumn'),
+    winter: document.getElementById('foliage-winter')
+  };
+  const reflections = {
+    spring: document.getElementById('reflect-spring'),
+    summer: document.getElementById('reflect-summer'),
+    autumn: document.getElementById('reflect-autumn')
+  };
+
+  function setTransition(el, duration, delay, easing) {
+    el.style.transition = 'stroke-dashoffset ' + duration + 's ' + (easing || 'cubic-bezier(0.4,0,0.2,1)') + ' ' + (delay || 0) + 's';
+  }
+
+  function drawBranches(durationBase) {
+    setTransition(trunkEl, durationBase * 0.4, 0, 'ease-out');
+    trunkEl.style.strokeDashoffset = '0';
+    const els = branches.map(id => document.getElementById(id));
+    els.forEach((el, i) => {
+      if (!el) return;
+      const delay = durationBase * 0.3 + i * (durationBase * 0.04);
+      const dur = durationBase * 0.35 + Math.random() * durationBase * 0.1;
+      setTransition(el, dur, delay, 'ease-out');
+      el.style.strokeDashoffset = '0';
+    });
+  }
+
+  function hideBranches() {
+    trunkEl.style.transition = 'none';
+    trunkEl.style.strokeDashoffset = trunkEl.getAttribute('stroke-dasharray') || '230';
+    branches.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.transition = 'none';
+      el.style.strokeDashoffset = el.getAttribute('stroke-dasharray') || '0';
+    });
+  }
+
+  function showFoliage(season, delay, duration) {
+    const el = foliageGroups[season];
+    if (!el) return;
+    setTimeout(() => {
+      el.style.transition = 'opacity ' + duration + 's ease';
+      el.style.opacity = '1';
+      if (reflections[season]) {
+        reflections[season].style.transition = 'opacity ' + duration + 's ease';
+        reflections[season].style.opacity = '1';
+      }
+    }, delay * 1000);
+  }
+
+  function hideFoliage(season, duration) {
+    const el = foliageGroups[season];
+    if (!el) return;
+    el.style.transition = 'opacity ' + duration + 's ease';
+    el.style.opacity = '0';
+    if (reflections[season]) {
+      reflections[season].style.transition = 'opacity ' + duration + 's ease';
+      reflections[season].style.opacity = '0';
+    }
+  }
+
+  function hideAllFoliage() {
+    Object.keys(foliageGroups).forEach(s => {
+      const el = foliageGroups[s];
+      if (!el) return;
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+    });
+    Object.keys(reflections).forEach(s => {
+      const el = reflections[s];
+      if (!el) return;
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+    });
+  }
+
+  function updateSeasonLabel(season) {
+    const zh = document.getElementById('seasonZh');
+    const en = document.getElementById('seasonEn');
+    if (!zh || !en) return;
+    zh.style.opacity = '0';
+    en.style.opacity = '0';
+    setTimeout(() => {
+      zh.textContent = seasonLabels[season][0];
+      en.textContent = seasonLabels[season][1];
+      zh.style.transition = 'opacity 2s ease';
+      en.style.transition = 'opacity 2s ease';
+      zh.style.opacity = '0.6';
+      en.style.opacity = '0.4';
+    }, 1500);
+  }
+
+  function updateOverlay(season) {
+    const overlay = document.getElementById('seasonOverlay');
+    if (overlay) overlay.style.background = overlayColors[season];
+  }
+
+  const SEASON_HOLD = 6000;
+  const GROW_DUR = 2.8;
+  const FOLIAGE_DUR = 2.0;
+  const FOLIAGE_DELAY = 1.8;
+
+  function playSeason(idx) {
+    const season = seasons[idx];
+    updateSeasonLabel(season);
+    updateOverlay(season);
+
+    if (season === 'winter') {
+      hideAllFoliage();
+      hideBranches();
+      setTimeout(() => { drawBranches(GROW_DUR); }, 300);
+    } else if (season === 'spring') {
+      showFoliage('spring', FOLIAGE_DELAY, FOLIAGE_DUR);
+    } else if (season === 'summer') {
+      hideFoliage('spring', FOLIAGE_DUR);
+      showFoliage('summer', FOLIAGE_DELAY, FOLIAGE_DUR);
+    } else if (season === 'autumn') {
+      hideFoliage('summer', FOLIAGE_DUR);
+      showFoliage('autumn', FOLIAGE_DELAY, FOLIAGE_DUR);
+    }
+
+    seasonTimer = setTimeout(() => {
+      currentSeason = (idx + 1) % seasons.length;
+      playSeason(currentSeason);
+    }, SEASON_HOLD);
+  }
+
+  window.addEventListener('load', () => {
+    hideAllFoliage();
+    hideBranches();
+    setTimeout(() => { playSeason(0); }, 800);
+  });
+})();
+
+// ─── Dot navigation sync ───
+(function() {
+  const pages = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.side-dot');
+  const topNav = document.getElementById('topNav');
+  const navLinks = document.querySelectorAll('#navLinks a[data-page]');
+  const progressEl = document.getElementById('scrollProgress');
+
+  // 两色均为浅色底：侧点始终用深色描边样式
+  function updateDotStyle(pageEl) {
+    dots.forEach(d => {
+      d.classList.add('dark-dot');
+    });
+    if (topNav) topNav.classList.remove('is-dark');
+    navLinks.forEach(a => a.classList.toggle('active', String(pageEl.dataset.page) === a.dataset.page));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const pageNum = parseInt(entry.target.dataset.page);
+        dots.forEach((d, i) => d.classList.toggle('active', i === pageNum - 1));
+        updateDotStyle(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  pages.forEach(p => observer.observe(p));
+
+  // Click dot to navigate
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      const target = document.getElementById('page-' + (i + 1));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  function scrollToPage(pageNum) {
+    const target = document.getElementById('page-' + pageNum);
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function getActiveIndex() {
+    return Array.from(dots).findIndex(d => d.classList.contains('active'));
+  }
+
+  // Scroll progress
+  function updateProgress() {
+    if (!progressEl) return;
+    const sc = document.scrollingElement || document.documentElement;
+    const max = sc.scrollHeight - sc.clientHeight;
+    const p = max <= 0 ? 0 : Math.max(0, Math.min(1, sc.scrollTop / max));
+    progressEl.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Keyboard navigation
+  let gArmed = false;
+  document.addEventListener('keydown', e => {
+    const key = e.key;
+
+    const active = getActiveIndex();
+    if (['ArrowDown','PageDown'].includes(key) || key.toLowerCase() === 'n') {
+      e.preventDefault();
+      if (active < dots.length - 1) scrollToPage(active + 2);
+      return;
+    }
+    if (['ArrowUp','PageUp'].includes(key) || key.toLowerCase() === 'p') {
+      e.preventDefault();
+      if (active > 0) scrollToPage(active);
+      return;
+    }
+
+    // G then G: home / ending
+    if (key.toLowerCase() === 'g') {
+      e.preventDefault();
+      if (!gArmed) {
+        gArmed = true;
+        scrollToPage(1);
+        setTimeout(() => { gArmed = false; }, 900);
+      } else {
+        gArmed = false;
+        scrollToPage(13);
+      }
+    }
+  });
+})();
+
+// ─── Animated counters (page 6) ───
+(function() {
+  const targets = [
+    { id: 'cnt1', end: 38, decimals: 0 },
+    { id: 'cnt2', end: 8,  decimals: 0 },
+    { id: 'cnt3', end: 72, decimals: 0 },
+    { id: 'cnt4', end: 30, decimals: 0 },
+  ];
+  let animated = false;
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateCounter(el, end, duration) {
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(easeOutCubic(t) * end);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const page6 = document.getElementById('page-6');
+  if (!page6) return;
+
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !animated) {
+      animated = true;
+      targets.forEach(({ id, end }) => {
+        const el = document.getElementById(id);
+        if (el) animateCounter(el, end, 1800);
+      });
+    }
+  }, { threshold: 0.5 });
+
+  obs.observe(page6);
+})();
+
+
+// ── Page entry animations ──
+(function() {
+  const pages = document.querySelectorAll('.page:not(.cover-page)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('entered');
+      } else {
+        // Reset when fully out so it re-animates on re-entry
+        if (!e.isIntersecting) {
+          e.target.classList.remove('entered');
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+  pages.forEach(p => io.observe(p));
+})();
+
+// ── Cover button ripple ──
+(function() {
+  const btn = document.querySelector('.cover-cta-btn');
+  if (!btn) return;
+  btn.addEventListener('click', function(e) {
+    const r = document.createElement('span');
+    r.style.cssText = 'position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(42,54,96,0.18);transform:scale(0);animation:ripple 0.5s ease forwards;pointer-events:none;';
+    const rect = btn.getBoundingClientRect();
+    r.style.left = (e.clientX - rect.left - 3) + 'px';
+    r.style.top  = (e.clientY - rect.top  - 3) + 'px';
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
+  // ensure btn has position relative
+  btn.style.overflow = 'hidden';
+})();
+
+// ── Keyboard hint toast ──
+(function() {
+  const hint = document.createElement('div');
+  hint.id = 'kb-hint';
+  hint.textContent = '↑ ↓  翻页　　G  首页 / 末页　　N / P  下一页 / 上一页';
+  document.body.appendChild(hint);
+  let hintTimer;
+  document.addEventListener('keydown', () => {
+    hint.classList.add('visible');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove('visible'), 2000);
+  });
+})();
+
+// ── Nav smooth-scroll on hash links ──
+(function() {
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+})();
+
+// ── Add tooltips to side dots ──
+(function() {
+  const labels = ['封面','导览','互动','丧葬','起源','SDG 03','数据','疗愈','生态','政策','指南','故事','结语'];
+  document.querySelectorAll('.side-dot').forEach((d, i) => {
+    if (labels[i]) d.setAttribute('data-label', labels[i]);
+  });
+})();
+
+</script>
+</body>
+</html>

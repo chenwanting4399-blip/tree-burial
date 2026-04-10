@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生命的归宿 — 告别方式选择</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+  /* Google Fonts removed — system stack */
+
+  :root {
+    /* ── Unified with combined.html Swiss-spa palette ── */
+    --ink:        #1A1816;
+    --deep:       #1A1816;
+    --muted:      rgba(26,24,22,0.55);
+    --subtle:     rgba(26,24,22,0.38);
+    --border:     rgba(26,24,22,0.12);
+    --surface:    #EDE8DF;
+    --bg:         #F5F0E8;
+    --white:      #FAF7F2;
+    --accent:     #2D6147;
+    --accent-mid: #4A7A5C;
+    --accent-dim: rgba(45,97,71,0.07);
+    --shadow-sm:  0 1px 3px rgba(26,24,22,0.04);
+    --shadow-md:  0 2px 12px rgba(26,24,22,0.07);
+    --shadow-lg:  0 4px 24px rgba(26,24,22,0.10);
+    /* ── Typography (system stack, no web fonts) ── */
+    --fn: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    --fs: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { -webkit-font-smoothing: antialiased; }
+
+  body {
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.75;
+  }
+
+  /* ===== SECTION SHELL ===== */
+  .page-section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-section.active { display: flex; }
+  .page-section > * { position: relative; z-index: 1; }
+
+  /* ===== TYPOGRAPHY ===== */
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+
+  .section-title {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    max-width: 560px;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 56px;
+    line-height: 1.9;
+    max-width: 440px;
+  }
+
+  /* ===== SECTION BACKGROUNDS ===== */
+  #section-identity { background: #F5F0E8; }
+  #section-method   { background: #EDE8DF; }
+  #section-compare  { background: #F5F0E8; }
+
+  /* ===== IDENTITY CARDS ===== */
+  .identity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 840px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 680px) {
+    .identity-grid { grid-template-columns: 1fr; max-width: 380px; }
+  }
+
+  .identity-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 32px 24px 28px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .identity-card:hover {
+    border-color: rgba(45,97,71,0.4);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .identity-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .identity-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 3px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-size: 22px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .identity-card.selected .identity-icon {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .identity-role {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .identity-desc {
+    font-size: 11px;
+    color: var(--subtle);
+    margin-bottom: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  .identity-quote {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.85;
+    font-style: italic;
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+  }
+
+  .identity-card:hover .identity-quote,
+  .identity-card.selected .identity-quote {
+    opacity: 1;
+    max-height: 120px;
+  }
+
+  .identity-card.selected .identity-quote {
+    border-left-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .identity-check {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 11px;
+    color: transparent;
+  }
+
+  .identity-card.selected .identity-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .identity-card.selected .identity-check::after {
+    content: '✓';
+    font-weight: 700;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 15px 44px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-primary:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-primary:disabled {
+    opacity: 0.28;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--muted);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  /* ===== METHOD CARDS ===== */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 700px;
+    width: 100%;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 560px) {
+    .method-grid { grid-template-columns: 1fr; max-width: 380px; }
+  }
+
+  .method-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .method-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .method-card.fire::after   { background: #B04530; }
+  .method-card.earth::after  { background: #7A6050; }
+  .method-card.sea::after    { background: #3A6080; }
+  .method-card.tree::after   { background: var(--accent); }
+
+  .method-card:hover {
+    border-color: rgba(26,25,23,0.18);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .method-card:hover::after { transform: scaleX(1); }
+
+  .method-card.tree:hover {
+    border-color: rgba(45,97,71,0.4);
+    box-shadow: 0 2px 8px rgba(26,25,23,0.06), 0 12px 40px rgba(45,97,71,0.12);
+  }
+
+  .method-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 3px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 19px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .method-card.fire   .method-icon { color: #B04530; }
+  .method-card.earth  .method-icon { color: #7A6050; }
+  .method-card.sea    .method-icon { color: #3A6080; }
+  .method-card.tree   .method-icon { color: var(--accent); }
+
+  .method-card.fire:hover   .method-icon { background: rgba(176,69,48,0.08); }
+  .method-card.earth:hover  .method-icon { background: rgba(122,96,80,0.08); }
+  .method-card.sea:hover    .method-icon { background: rgba(58,96,128,0.08); }
+  .method-card.tree:hover   .method-icon { background: var(--accent-dim); }
+
+  .method-name {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+
+  .method-tagline {
+    font-size: 12px;
+    color: var(--subtle);
+    margin-bottom: 18px;
+    letter-spacing: 0.01em;
+  }
+
+  .method-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .badge i { font-size: 9px; color: var(--subtle); }
+
+  .badge-featured {
+    background: var(--accent-dim);
+    border-color: rgba(45,97,71,0.25);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .badge-featured i { color: var(--accent); }
+
+  /* ===== STORY SECTION ===== */
+  #section-story {
+    background: #141210;
+    color: #F0EDE8;
+    padding: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .story-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .story-method-label {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: 16px;
+    color: rgba(240,237,232,0.9);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .story-method-label i {
+    font-size: 14px;
+    opacity: 0.65;
+  }
+
+  .story-back-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(240,237,232,0.7);
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    transition: border-color 0.2s, color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .story-back-btn:hover {
+    border-color: rgba(255,255,255,0.3);
+    color: rgba(240,237,232,0.95);
+  }
+
+  .story-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 24px 48px;
+    max-width: 760px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Scene container */
+  .scene-container {
+    width: 100%;
+    max-width: 640px;
+    height: 300px;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 28px;
+    background: #1a1510;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+
+  .scene-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+
+  .scene-svg.active { display: block; }
+
+  /* Progress dots */
+  .scene-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+
+  .scene-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    transition: all 0.35s ease;
+  }
+
+  .scene-dot.active {
+    width: 18px;
+    border-radius: 3px;
+    background: rgba(240,237,232,0.85);
+  }
+
+  /* Narration box */
+  .narration-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 3px;
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 20px;
+    min-height: 110px;
+    display: flex;
+    align-items: center;
+  }
+
+  .narration-text {
+    font-size: 14px;
+    line-height: 2.0;
+    color: rgba(240,237,232,0.78);
+    font-style: italic;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Data panel */
+  .data-panel {
+    width: 100%;
+    max-width: 640px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 28px;
+    transition: opacity 0.4s ease;
+  }
+
+  .data-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 3px;
+    padding: 14px 16px;
+  }
+
+  .data-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .data-value {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: 13px;
+    color: rgba(240,237,232,0.85);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .data-bar {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  .data-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.4s;
+  }
+
+  .fill-low  { background: #4A7A5C; }
+  .fill-mid  { background: #A07830; }
+  .fill-high { background: #A03020; }
+
+  /* Story navigation */
+  .story-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .story-nav-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(240,237,232,0.8);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .story-nav-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.12);
+  }
+
+  .story-nav-btn:disabled { opacity: 0.22; cursor: not-allowed; }
+
+  .btn-continue-story {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 13px 32px;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-continue-story:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+
+  /* ===== COMPARE SECTION ===== */
+  .compare-table {
+    width: 100%;
+    max-width: 760px;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 40px;
+  }
+
+  .compare-header {
+    display: grid;
+    grid-template-columns: 0.85fr repeat(4, 1fr);
+    background: var(--ink);
+    color: rgba(250,250,247,0.85);
+  }
+
+  .compare-header-cell {
+    padding: 14px 10px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .compare-header-cell i { font-size: 10px; opacity: 0.7; }
+  .compare-header-cell.tree-header { color: #8FC89A; }
+
+  /* Unify numeric font to PingFang SC across all elements */
+  .compare-cell, .compare-header-cell,
+  .cost-bar-label, .eco-bar-label, .emotion-bar-label,
+  .cost-value, .stat-num {
+    font-family: 'PingFang SC', 'Helvetica Neue', Arial, sans-serif !important;
+  }
+
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 0.85fr repeat(4, 1fr);
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+    transition: background 0.15s ease;
+  }
+
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover { background: var(--surface); }
+  .compare-row.highlight-tree { background: rgba(45,97,71,0.03); }
+  .compare-row.highlight-tree:hover { background: rgba(45,97,71,0.07); }
+
+  .compare-cell {
+    padding: 13px 10px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .compare-cell:first-child {
+    text-align: left;
+    color: var(--ink);
+    font-weight: 500;
+    padding-left: 20px;
+    font-size: 12.5px;
+  }
+
+  .compare-cell.tree-col {
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* Recommendation box */
+  .recommendation-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 36px 40px;
+    max-width: 640px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rec-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 3px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .rec-title {
+    font-family: Georgia, 'Palatino Linotype', 'Songti SC', 'SimSun', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .rec-text {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 2.0;
+  }
+
+  .rec-cta {
+    display: inline-block;
+    margin-top: 24px;
+    background: var(--accent);
+    color: white;
+    padding: 13px 36px;
+    border-radius: 2px;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-family: 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+    font-weight: 500;
+    transition: opacity 0.2s, transform 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .rec-cta:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .identity-card { animation: fadeInUp 0.45s ease both; }
+  .identity-card:nth-child(1) { animation-delay: 0.07s; }
+  .identity-card:nth-child(2) { animation-delay: 0.14s; }
+  .identity-card:nth-child(3) { animation-delay: 0.21s; }
+
+  .method-card { animation: fadeInUp 0.45s ease both; }
+  .method-card:nth-child(1) { animation-delay: 0.07s; }
+  .method-card:nth-child(2) { animation-delay: 0.14s; }
+  .method-card:nth-child(3) { animation-delay: 0.21s; }
+  .method-card:nth-child(4) { animation-delay: 0.28s; }
+
+  /* Step indicator */
+  .step-indicator {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .step-dot.done    { background: var(--accent); }
+  .step-dot.current { width: 20px; border-radius: 3px; background: var(--ink); }
+
+  .step-line {
+    width: 36px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SVG animation keyframes (preserve) */
+  @keyframes smokeDrift {
+    0%   { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-30px) scale(1.3); opacity: 0; }
+  }
+
+  @keyframes waveMove {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes leafFall {
+    0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(60px) rotate(180deg); opacity: 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 760px) {
+    .story-header { padding: 16px 20px; }
+    .story-main   { padding: 28px 16px 40px; }
+    .scene-container { height: 220px; }
+    .narration-box { padding: 18px 20px; }
+    .data-panel { grid-template-columns: 1fr; gap: 8px; }
+
+    .compare-header,
+    .compare-row { grid-template-columns: 0.85fr repeat(4, 1fr); }
+    .compare-header-cell,
+    .compare-cell { font-size: 10.5px; padding: 10px 6px; }
+    .compare-cell:first-child { padding-left: 12px; }
+
+    .recommendation-box { padding: 28px 24px; }
+
+    .section-subtitle { margin-bottom: 36px; }
+    .page-section { padding: 64px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .story-method-label { font-size: 14px; }
+    .compare-header,
+    .compare-row { grid-template-columns: 1fr repeat(4, 0.85fr); }
+    .compare-header-cell i { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== SECTION: IDENTITY CHOICE ===================== -->
+<section class="page-section active" id="section-identity">
+
+  <span class="section-eyebrow">Step 02 · 选择身份</span>
+  <h2 class="section-title">以谁的角度<br>来考虑这件事？</h2>
+  <p class="section-subtitle">不同处境，关注的事情不一样。<br>选一个最接近你现在情况的。</p>
+
+  <div class="identity-grid">
+    <div class="identity-card" data-identity="child" onclick="selectIdentity(this)">
+      <div class="identity-check"></div>
+      <div class="identity-role">孩子</div>
+      <div class="identity-desc">为父母选择</div>
+      <div class="identity-quote">"想给父母一个安静、不折腾、不让家里为难的结尾。"</div>
+    </div>
+
+    <div class="identity-card" data-identity="parent" onclick="selectIdentity(this)">
+      <div class="identity-check"></div>
+      <div class="identity-role">父亲 / 母亲</div>
+      <div class="identity-desc">为自己选择</div>
+      <div class="identity-quote">"希望自己的身后事简单一点，不要成为孩子日后的负担。"</div>
+    </div>
+
+    <div class="identity-card" data-identity="elder" onclick="selectIdentity(this)">
+      <div class="identity-check"></div>
+      <div class="identity-role">长者</div>
+      <div class="identity-desc">为自己选择</div>
+      <div class="identity-quote">"比起一块墓碑，也许更想以另一种方式留在这个世界里。"</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" id="identity-confirm" disabled onclick="goToMethod()">
+    继续
+  </button>
+</section>
+
+
+<!-- ===================== SECTION: METHOD CHOICE ===================== -->
+<section class="page-section" id="section-method">
+
+  <span class="section-eyebrow">Step 03 · 告别方式</span>
+  <h2 class="section-title">选一种<br>告别方式</h2>
+  <p class="section-subtitle">点击任意一种，看看实际是什么样子</p>
+
+  <div class="method-grid">
+    <!-- Fire -->
+    <div class="method-card fire" onclick="goToStory('fire')">
+      <div class="method-icon"><i class="fa-solid fa-fire"></i></div>
+      <div class="method-name">火葬</div>
+      <div class="method-tagline">操作简便，城市最常见</div>
+      <div class="method-badges">
+        <span class="badge"><i class="fa-solid fa-circle-dollar-sign"></i>3,000–8,000元</span>
+        <span class="badge"><i class="fa-solid fa-leaf"></i>碳足迹中等</span>
+        <span class="badge"><i class="fa-solid fa-building"></i>疏离感</span>
+      </div>
+    </div>
+
+    <!-- Earth -->
+    <div class="method-card earth" onclick="goToStory('earth')">
+      <div class="method-icon"><i class="fa-solid fa-monument"></i></div>
+      <div class="method-name">土葬</div>
+      <div class="method-tagline">入土为安，但费用不低</div>
+      <div class="method-badges">
+        <span class="badge"><i class="fa-solid fa-circle-dollar-sign"></i>5万–30万+</span>
+        <span class="badge"><i class="fa-solid fa-leaf"></i>碳足迹高</span>
+        <span class="badge"><i class="fa-solid fa-scale-unbalanced-flip"></i>经济压力</span>
+      </div>
+    </div>
+
+    <!-- Sea -->
+    <div class="method-card sea" onclick="goToStory('sea')">
+      <div class="method-icon"><i class="fa-solid fa-water"></i></div>
+      <div class="method-name">海葬</div>
+      <div class="method-tagline">骨灰撒海，没有固定墓地</div>
+      <div class="method-badges">
+        <span class="badge"><i class="fa-solid fa-circle-dollar-sign"></i>2,000–5,000元</span>
+        <span class="badge"><i class="fa-solid fa-leaf"></i>碳足迹低</span>
+        <span class="badge"><i class="fa-solid fa-location-xmark"></i>无处凭吊</span>
+      </div>
+    </div>
+
+    <!-- Tree -->
+    <div class="method-card tree" onclick="goToStory('tree')">
+      <div class="method-icon"><i class="fa-solid fa-tree"></i></div>
+      <div class="method-name">树葬</div>
+      <div class="method-tagline">骨灰入土，长成一棵树</div>
+      <div class="method-badges">
+        <span class="badge badge-featured"><i class="fa-solid fa-award"></i>推荐</span>
+        <span class="badge"><i class="fa-solid fa-circle-dollar-sign"></i>补贴后最低几百元</span>
+        <span class="badge"><i class="fa-solid fa-leaf"></i>极低碳足迹</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-ghost" onclick="goToIdentity()">← 返回</button>
+</section>
+
+
+<!-- ===================== SECTION: STORY ===================== -->
+<section class="page-section" id="section-story">
+  <div class="story-header">
+    <div class="story-method-label" id="story-label">
+      <i class="fa-solid fa-fire"></i> 火葬
+    </div>
+    <button class="story-back-btn" onclick="goToMethod()">← 选择其他方式</button>
+  </div>
+
+  <div class="story-main">
+    <!-- Scene progress dots -->
+    <div class="scene-progress" id="scene-progress">
+      <div class="scene-dot active" data-idx="0"></div>
+      <div class="scene-dot" data-idx="1"></div>
+      <div class="scene-dot" data-idx="2"></div>
+    </div>
+
+    <!-- Scene animation container -->
+    <div class="scene-container" id="scene-container">
+
+            <!-- FIRE scenes -->
+      <svg class="scene-svg" id="fire-scene-0" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <radialGradient id="f0glow" cx="0.55" cy="0.8" r="0.5">
+      <stop offset="0%" stop-color="#B04820" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="#141210"/>
+  <rect width="640" height="300" fill="url(#f0glow)"/>
+  <!-- distant city silhouette -->
+  <rect x="0"   y="190" width="55"  height="110" fill="#1a1714"/>
+  <rect x="55"  y="210" width="40"  height="90"  fill="#181512"/>
+  <rect x="95"  y="175" width="70"  height="125" fill="#1c1a16"/>
+  <rect x="480" y="195" width="60"  height="105" fill="#1a1714"/>
+  <rect x="540" y="205" width="50"  height="95"  fill="#181512"/>
+  <rect x="590" y="180" width="50"  height="120" fill="#1c1a16"/>
+  <!-- main crematorium building -->
+  <rect x="160" y="130" width="320" height="140" fill="#1e1a15"/>
+  <rect x="140" y="155" width="80"  height="115" fill="#1a1612"/>
+  <rect x="420" y="160" width="75"  height="110" fill="#1a1612"/>
+  <!-- entrance arch glow -->
+  <rect x="295" y="205" width="50" height="65" fill="#C06030" opacity="0.08" rx="2"/>
+  <ellipse cx="320" cy="205" rx="25" ry="8" fill="#D07030" opacity="0.12"/>
+  <!-- windows - warm amber -->
+  <rect x="185" y="155" width="20" height="15" fill="#B05020" opacity="0.30" rx="1"/>
+  <rect x="220" y="155" width="20" height="15" fill="#B05020" opacity="0.25" rx="1"/>
+  <rect x="255" y="155" width="20" height="15" fill="#B05020" opacity="0.20" rx="1"/>
+  <rect x="355" y="155" width="20" height="15" fill="#B05020" opacity="0.22" rx="1"/>
+  <rect x="390" y="155" width="20" height="15" fill="#B05020" opacity="0.28" rx="1"/>
+  <rect x="185" y="185" width="20" height="15" fill="#B05020" opacity="0.18" rx="1"/>
+  <rect x="255" y="185" width="20" height="15" fill="#B05020" opacity="0.22" rx="1"/>
+  <rect x="355" y="185" width="20" height="15" fill="#B05020" opacity="0.18" rx="1"/>
+  <!-- chimney -->
+  <rect x="345" y="55" width="24" height="85" fill="#1c1a16"/>
+  <rect x="342" y="52" width="30" height="8"  fill="#201e18"/>
+  <!-- smoke — animated -->
+  <g class="sk">
+    <ellipse cx="357" cy="48" rx="9"  ry="6"  fill="#383228" opacity="0.75">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-4,-30" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;0" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="357" cy="42" rx="13" ry="9"  fill="#2e2a22" opacity="0.55">
+      <animateTransform attributeName="transform" type="translate" values="0,0;6,-46" dur="4.5s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.55;0" dur="4.5s" begin="0.8s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="357" cy="34" rx="18" ry="12" fill="#28241e" opacity="0.35">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-8,-62" dur="5.5s" begin="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0" dur="5.5s" begin="1.6s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="265" width="640" height="35" fill="#0e0c0a"/>
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">城市火葬场，傍晚</text>
+</svg>
+
+      <svg class="scene-svg" id="fire-scene-1" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <rect width="640" height="300" fill="#141210"/>
+  <!-- perspective wall receding to vanishing point -->
+  <polygon points="0,0 640,0 640,300 0,300" fill="#181510"/>
+  <!-- locker grid — 6 cols × 5 rows -->
+  <g fill="#1e1c16" stroke="#2a2820" stroke-width="1">
+    <!-- row 1 -->
+    <rect x="79"  y="28" width="72" height="44" rx="1"/>
+    <rect x="161" y="28" width="72" height="44" rx="1"/>
+    <rect x="243" y="28" width="72" height="44" rx="1"/>
+    <rect x="325" y="28" width="72" height="44" rx="1"/>
+    <rect x="407" y="28" width="72" height="44" rx="1"/>
+    <rect x="489" y="28" width="72" height="44" rx="1"/>
+    <!-- row 2 -->
+    <rect x="79"  y="80" width="72" height="44" rx="1"/>
+    <rect x="161" y="80" width="72" height="44" rx="1"/>
+    <rect x="243" y="80" width="72" height="44" rx="1"/>
+    <rect x="325" y="80" width="72" height="44" rx="1"/>
+    <rect x="407" y="80" width="72" height="44" rx="1"/>
+    <rect x="489" y="80" width="72" height="44" rx="1"/>
+    <!-- row 3 -->
+    <rect x="79"  y="132" width="72" height="44" rx="1"/>
+    <rect x="161" y="132" width="72" height="44" rx="1"/>
+    <rect x="243" y="132" width="72" height="44" rx="1"/>
+    <!-- highlighted slot B-317 -->
+    <rect x="325" y="132" width="72" height="44" fill="#2a1e14" stroke="#6a3820" stroke-width="1.5" rx="1"/>
+    <rect x="407" y="132" width="72" height="44" rx="1"/>
+    <rect x="489" y="132" width="72" height="44" rx="1"/>
+    <!-- row 4 -->
+    <rect x="79"  y="184" width="72" height="44" rx="1"/>
+    <rect x="161" y="184" width="72" height="44" rx="1"/>
+    <rect x="243" y="184" width="72" height="44" rx="1"/>
+    <rect x="325" y="184" width="72" height="44" rx="1"/>
+    <rect x="407" y="184" width="72" height="44" rx="1"/>
+    <rect x="489" y="184" width="72" height="44" rx="1"/>
+    <!-- row 5 -->
+    <rect x="79"  y="236" width="72" height="44" rx="1"/>
+    <rect x="161" y="236" width="72" height="44" rx="1"/>
+    <rect x="243" y="236" width="72" height="44" rx="1"/>
+    <rect x="325" y="236" width="72" height="44" rx="1"/>
+    <rect x="407" y="236" width="72" height="44" rx="1"/>
+    <rect x="489" y="236" width="72" height="44" rx="1"/>
+  </g>
+  <!-- small handles -->
+  <g fill="none" stroke="#3a3428" stroke-width="1">
+    <circle cx="115"  cy="50"  r="4"/>
+    <circle cx="197" cy="50"  r="4"/>
+    <circle cx="279" cy="50"  r="4"/>
+    <circle cx="361" cy="50"  r="4"/>
+    <circle cx="443" cy="50"  r="4"/>
+    <circle cx="525" cy="50"  r="4"/>
+    <circle cx="115"  cy="102" r="4"/>
+    <circle cx="197" cy="102" r="4"/>
+    <circle cx="279" cy="102" r="4"/>
+    <circle cx="361" cy="102" r="4"/>
+    <circle cx="443" cy="102" r="4"/>
+    <circle cx="525" cy="102" r="4"/>
+    <circle cx="115"  cy="154" r="4"/>
+    <circle cx="197" cy="154" r="4"/>
+    <circle cx="279" cy="154" r="4"/>
+    <circle cx="443" cy="154" r="4"/>
+    <circle cx="525" cy="154" r="4"/>
+    <circle cx="115"  cy="206" r="4"/>
+    <circle cx="197" cy="206" r="4"/>
+    <circle cx="279" cy="206" r="4"/>
+    <circle cx="361" cy="206" r="4"/>
+    <circle cx="443" cy="206" r="4"/>
+    <circle cx="525" cy="206" r="4"/>
+    <circle cx="115"  cy="258" r="4"/>
+    <circle cx="197" cy="258" r="4"/>
+    <circle cx="279" cy="258" r="4"/>
+    <circle cx="361" cy="258" r="4"/>
+    <circle cx="443" cy="258" r="4"/>
+    <circle cx="525" cy="258" r="4"/>
+  </g>
+  <!-- highlighted slot details — animated glow -->
+  <g class="sk">
+    <circle cx="361" cy="154" r="4" fill="#C06030" opacity="0.6"/>
+    <text x="361" y="147" text-anchor="middle" fill="#C06030" font-size="7" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" opacity="0.7">B-317</text>
+  </g>
+
+</svg>
+
+      <svg class="scene-svg" id="fire-scene-2" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="f2depth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ccc8c0"/>
+      <stop offset="100%" stop-color="#b8b4ac"/>
+    </linearGradient>
+  </defs>
+  <!-- corridor background -->
+  <rect width="640" height="300" fill="#c8c4bc"/>
+  <!-- floor -->
+  <rect x="0" y="242" width="640" height="58" fill="#848078"/>
+  <line x1="0" y1="242" x2="640" y2="242" stroke="#706c68" stroke-width="1.5"/>
+  <!-- ceiling strip -->
+  <rect x="0" y="0" width="640" height="18" fill="#b8b4ac"/>
+  <!-- fluorescent lights -->
+  <rect x="80"  y="3" width="130" height="9" fill="#e8e4dc" rx="2" opacity="0.95"/>
+  <rect x="430" y="3" width="130" height="9" fill="#e8e4dc" rx="2" opacity="0.9"/>
+  <g class="sk">
+    <rect x="80"  y="3" width="130" height="9" fill="#ffffff" rx="2" opacity="0.08"/>
+    <rect x="430" y="3" width="130" height="9" fill="#ffffff" rx="2" opacity="0.06"/>
+  </g>
+  <!-- LEFT WALL — 5 cols × 8 rows of complete lockers (43×28 each) -->
+  <g>
+    <rect x="0" y="18" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="39" x2="18" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="41" x2="15" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="18" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="39" x2="61" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="41" x2="58" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="18" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="39" x2="104" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="41" x2="101" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="18" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="39" x2="147" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="41" x2="144" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="18" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="39" x2="190" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="41" x2="187" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="46" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="67" x2="18" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="69" x2="15" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="46" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="67" x2="61" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="69" x2="58" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="46" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="67" x2="104" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="69" x2="101" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="46" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="67" x2="147" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="69" x2="144" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="46" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="67" x2="190" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="69" x2="187" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="74" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="95" x2="18" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="97" x2="15" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="74" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="95" x2="61" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="97" x2="58" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="74" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="95" x2="104" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="97" x2="101" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="74" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="95" x2="147" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="97" x2="144" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="74" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="95" x2="190" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="97" x2="187" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="102" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="123" x2="18" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="125" x2="15" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="102" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="123" x2="61" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="125" x2="58" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="102" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="123" x2="104" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="125" x2="101" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="102" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="123" x2="147" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="125" x2="144" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="102" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="123" x2="190" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="125" x2="187" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="130" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="151" x2="18" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="153" x2="15" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="130" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="151" x2="61" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="153" x2="58" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="130" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="151" x2="104" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="153" x2="101" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="130" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="151" x2="147" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="153" x2="144" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="130" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="151" x2="190" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="153" x2="187" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="158" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="179" x2="18" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="181" x2="15" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="158" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="179" x2="61" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="181" x2="58" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="158" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="179" x2="104" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="181" x2="101" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="158" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="179" x2="147" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="181" x2="144" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="158" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="179" x2="190" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="181" x2="187" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="186" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="207" x2="18" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="209" x2="15" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="186" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="207" x2="61" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="209" x2="58" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="186" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="207" x2="104" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="209" x2="101" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="186" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="207" x2="147" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="209" x2="144" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="186" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="207" x2="190" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="209" x2="187" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="0" y="214" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="2" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="4" y1="235" x2="18" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="4" y1="237" x2="15" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="37" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="43" y="214" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="45" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="47" y1="235" x2="61" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="47" y1="237" x2="58" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="80" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="86" y="214" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="88" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="90" y1="235" x2="104" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="90" y1="237" x2="101" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="123" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="129" y="214" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="131" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="133" y1="235" x2="147" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="133" y1="237" x2="144" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="166" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="172" y="214" width="43" height="28" fill="#a8a49c" stroke="#bab6ae" stroke-width="0.6" rx="0.5"/>
+    <rect x="174" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="176" y1="235" x2="190" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="176" y1="237" x2="187" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="209" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+  </g>
+  <!-- RIGHT WALL — 5 cols × 8 rows of complete lockers -->
+  <g>
+    <rect x="425" y="18" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="39" x2="443" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="41" x2="440" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="18" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="39" x2="486" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="41" x2="483" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="18" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="39" x2="529" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="41" x2="526" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="18" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="39" x2="572" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="41" x2="569" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="18" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="37" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="39" x2="615" y2="39" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="41" x2="612" y2="41" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="32" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="46" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="67" x2="443" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="69" x2="440" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="46" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="67" x2="486" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="69" x2="483" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="46" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="67" x2="529" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="69" x2="526" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="46" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="67" x2="572" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="69" x2="569" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="46" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="65" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="67" x2="615" y2="67" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="69" x2="612" y2="69" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="60" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="74" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="95" x2="443" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="97" x2="440" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="74" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="95" x2="486" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="97" x2="483" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="74" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="95" x2="529" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="97" x2="526" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="74" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="95" x2="572" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="97" x2="569" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="74" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="93" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="95" x2="615" y2="95" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="97" x2="612" y2="97" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="88" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="102" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="123" x2="443" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="125" x2="440" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="102" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="123" x2="486" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="125" x2="483" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="102" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="123" x2="529" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="125" x2="526" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="102" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="123" x2="572" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="125" x2="569" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="102" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="121" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="123" x2="615" y2="123" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="125" x2="612" y2="125" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="116" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="130" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="151" x2="443" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="153" x2="440" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="130" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="151" x2="486" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="153" x2="483" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="130" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="151" x2="529" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="153" x2="526" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="130" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="151" x2="572" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="153" x2="569" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="130" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="149" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="151" x2="615" y2="151" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="153" x2="612" y2="153" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="144" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="158" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="179" x2="443" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="181" x2="440" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="158" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="179" x2="486" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="181" x2="483" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="158" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="179" x2="529" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="181" x2="526" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="158" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="179" x2="572" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="181" x2="569" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="158" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="177" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="179" x2="615" y2="179" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="181" x2="612" y2="181" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="172" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="186" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="207" x2="443" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="209" x2="440" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="186" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="207" x2="486" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="209" x2="483" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="186" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="207" x2="529" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="209" x2="526" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="186" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="207" x2="572" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="209" x2="569" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="186" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="205" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="207" x2="615" y2="207" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="209" x2="612" y2="209" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="200" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="425" y="214" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="427" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="429" y1="235" x2="443" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="429" y1="237" x2="440" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="462" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="468" y="214" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="470" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="472" y1="235" x2="486" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="472" y1="237" x2="483" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="505" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="511" y="214" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="513" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="515" y1="235" x2="529" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="515" y1="237" x2="526" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="548" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="554" y="214" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="556" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="558" y1="235" x2="572" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="558" y1="237" x2="569" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="591" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+    <rect x="597" y="214" width="43" height="28" fill="#a4a098" stroke="#b6b2aa" stroke-width="0.6" rx="0.5"/>
+    <rect x="599" y="233" width="22" height="7" fill="#f0e4b0" opacity="0.9"/>
+    <line x1="601" y1="235" x2="615" y2="235" stroke="#c8b870" stroke-width="0.5" opacity="0.8"/>
+    <line x1="601" y1="237" x2="612" y2="237" stroke="#c8b870" stroke-width="0.4" opacity="0.7"/>
+    <circle cx="634" cy="228" r="1.8" fill="#888480" opacity="0.7"/>
+  </g>
+  <!-- wall/corridor dividers -->
+  <line x1="215" y1="18" x2="215" y2="242" stroke="#989490" stroke-width="1.5"/>
+  <line x1="425" y1="18" x2="425" y2="242" stroke="#989490" stroke-width="1.5"/>
+  <!-- far corridor back wall -->
+  <rect x="215" y="18" width="210" height="224" fill="url(#f2depth)" opacity="0.25"/>
+  <!-- fee-increase notice — upper corridor, vertically centred text -->
+  <g class="sk">
+    <rect x="273" y="100" width="94" height="34" fill="#f8f4e8" rx="1" opacity="0.95"/>
+    <text x="320" y="114" text-anchor="middle" fill="#8a6820" font-size="8" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-weight="600">寄存费调价通知</text>
+    <text x="320" y="128" text-anchor="middle" fill="#c03020" font-size="8" font-weight="700" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">本年度 ↑ 18%</text>
+  </g>
+  <!-- lone figure standing in corridor -->
+  <ellipse cx="320" cy="200" rx="11" ry="13" fill="#343028" opacity="0.7"/>
+  <line x1="320" y1="213" x2="320" y2="240" stroke="#343028" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+  <line x1="320" y1="222" x2="308" y2="234" stroke="#343028" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <line x1="320" y1="222" x2="332" y2="232" stroke="#343028" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  <ellipse cx="320" cy="241" rx="14" ry="3" fill="#584e48" opacity="0.25"/>
+  <text x="320" y="276" text-anchor="middle" fill="#504840" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" opacity="0.55">走廊越来越满，寄存费也在涨</text>
+</svg>
+
+      <!-- EARTH scenes -->
+      <svg class="scene-svg" id="earth-scene-0" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="e0sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#283040"/>
+      <stop offset="100%" stop-color="#404858"/>
+    </linearGradient>
+    <linearGradient id="e0soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a3820"/>
+      <stop offset="100%" stop-color="#2e2010"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#e0sky)"/>
+  <!-- ground -->
+  <rect x="0" y="210" width="640" height="90" fill="url(#e0soil)"/>
+  <!-- distant headstones -->
+  <rect x="80"  y="185" width="20" height="32" fill="#383028" rx="2 2 0 0" opacity="0.6"/>
+  <rect x="110" y="190" width="16" height="26" fill="#383028" rx="2 2 0 0" opacity="0.5"/>
+  <rect x="520" y="182" width="22" height="35" fill="#383028" rx="2 2 0 0" opacity="0.6"/>
+  <rect x="550" y="188" width="16" height="28" fill="#383028" rx="2 2 0 0" opacity="0.5"/>
+  <!-- mounded earth -->
+  <ellipse cx="320" cy="218" rx="100" ry="22" fill="#3a2810"/>
+  <ellipse cx="320" cy="215" rx="90"  ry="18" fill="#4a3218"/>
+  <!-- main grave marker -->
+  <rect x="286" y="130" width="68" height="96" fill="#8a8070" rx="4 4 0 0"/>
+  <rect x="280" y="220" width="80" height="10" fill="#706858" rx="1"/>
+  <!-- engraving -->
+  <text x="320" y="167" text-anchor="middle" fill="#504838" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">此处安眠</text>
+  <text x="320" y="184" text-anchor="middle" fill="#504838" font-size="8"  font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">1940 — 2024</text>
+  <!-- flowers on mound — animated gentle sway -->
+  <g class="sk">
+    <circle cx="280" cy="210" r="5" fill="#D0A0A0" opacity="0.7"/>
+    <circle cx="296" cy="207" r="4" fill="#C89090" opacity="0.6"/>
+    <circle cx="344" cy="208" r="5" fill="#D0A0A0" opacity="0.7"/>
+    <circle cx="360" cy="212" r="4" fill="#C89090" opacity="0.6"/>
+  </g>
+
+
+</svg>
+
+      <svg class="scene-svg" id="earth-scene-1" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="e1paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2EAD8"/>
+      <stop offset="100%" stop-color="#E8DFC8"/>
+    </linearGradient>
+    <filter id="e1shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="640" height="300" fill="#141210"/>
+  <!-- table surface -->
+  <rect x="0" y="240" width="640" height="60" fill="#1a1714"/>
+  <g transform="translate(0,-12)">
+  <!-- document -->
+  <rect x="170" y="22" width="300" height="242" fill="url(#e1paper)" rx="2" filter="url(#e1shadow)"/>
+  <!-- header bar -->
+  <rect x="170" y="22"  width="300" height="34" fill="#2a2018" rx="2"/>
+  <text x="320" y="45" text-anchor="middle" fill="#e8d8b8" font-size="13" font-weight="600" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">墓地费用清单</text>
+  <!-- separator -->
+  <line x1="186" y1="72" x2="454" y2="72" stroke="#C8B898" stroke-width="0.8"/>
+  <!-- line items -->
+  <text x="190" y="92"  fill="#5a4830" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">墓地购置费</text>
+  <text x="454" y="92"  text-anchor="end" fill="#B03020" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 120,000</text>
+  <line x1="186" y1="100" x2="454" y2="100" stroke="#D8CEB0" stroke-width="0.5" opacity="0.6"/>
+
+  <text x="190" y="116" fill="#5a4830" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">石料加工费</text>
+  <text x="454" y="116" text-anchor="end" fill="#B03020" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 25,000</text>
+  <line x1="186" y1="124" x2="454" y2="124" stroke="#D8CEB0" stroke-width="0.5" opacity="0.6"/>
+
+  <text x="190" y="140" fill="#5a4830" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">年度管理费（×20年）</text>
+  <text x="454" y="140" text-anchor="end" fill="#B03020" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 12,000</text>
+  <line x1="186" y1="148" x2="454" y2="148" stroke="#D8CEB0" stroke-width="0.5" opacity="0.6"/>
+
+  <text x="190" y="164" fill="#5a4830" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">葬礼仪式费</text>
+  <text x="454" y="164" text-anchor="end" fill="#B03020" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 18,000</text>
+  <line x1="186" y1="172" x2="454" y2="172" stroke="#D8CEB0" stroke-width="0.5" opacity="0.6"/>
+
+  <text x="190" y="188" fill="#5a4830" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">殡仪馆服务费</text>
+  <text x="454" y="188" text-anchor="end" fill="#B03020" font-size="10" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 8,000</text>
+  <!-- total separator -->
+  <line x1="186" y1="200" x2="454" y2="200" stroke="#9A8868" stroke-width="1"/>
+  <!-- total — animated pulse -->
+  <g class="sk">
+    <text x="190" y="220" fill="#2a2018" font-size="13" font-weight="600" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">合计</text>
+    <text x="454" y="220" text-anchor="end" fill="#B03020" font-size="15" font-weight="700" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">¥ 183,000</text>
+  </g>
+  <text x="320" y="242" text-anchor="middle" fill="#9A8868" font-size="9" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">※ 不含后期维护及修缮费用</text>
+  </g>
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">家里掏空了积蓄</text>
+</svg>
+
+      <svg class="scene-svg" id="earth-scene-2" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="e2sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#304040"/>
+      <stop offset="100%" stop-color="#485858"/>
+    </linearGradient>
+    <linearGradient id="e2ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#506040"/>
+      <stop offset="100%" stop-color="#384028"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#e2sky)"/>
+  <rect x="0" y="200" width="640" height="100" fill="url(#e2ground)"/>
+  <!-- weeds/overgrowth on ground -->
+  <g fill="#506040" opacity="0.9">
+    <ellipse cx="220" cy="203" rx="28" ry="10"/>
+    <ellipse cx="280" cy="205" rx="22" ry="8"/>
+    <ellipse cx="360" cy="204" rx="26" ry="9"/>
+    <ellipse cx="420" cy="202" rx="20" ry="7"/>
+    <ellipse cx="160" cy="208" rx="18" ry="7"/>
+    <ellipse cx="480" cy="207" rx="22" ry="8"/>
+  </g>
+  <!-- cracked gravestone — tilted slightly -->
+  <g transform="rotate(-3 320 220)">
+    <rect x="284" y="118" width="72" height="100" fill="#7a7868" rx="3 3 0 0"/>
+    <rect x="278" y="214" width="84" height="10"  fill="#686858" rx="1"/>
+    <!-- crack lines -->
+    <line x1="310" y1="130" x2="302" y2="175" stroke="#585848" stroke-width="1.5" opacity="0.8"/>
+    <line x1="338" y1="145" x2="344" y2="190" stroke="#585848" stroke-width="1" opacity="0.7"/>
+    <line x1="302" y1="175" x2="312" y2="200" stroke="#585848" stroke-width="1.5" opacity="0.7"/>
+    <!-- faded text -->
+    <text x="320" y="165" text-anchor="middle" fill="#585848" font-size="9" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" opacity="0.5">此处安眠</text>
+  </g>
+  <!-- vines growing up stone -->
+  <path d="M285,215 Q278,190 282,165 Q286,145 290,130" stroke="#507040" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M360,215 Q366,188 362,160 Q358,140 356,125" stroke="#507040" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <!-- vine leaves — animated gentle sway -->
+  <g class="sk">
+    <ellipse cx="282" cy="158" rx="7" ry="5" fill="#608050" opacity="0.7" transform="rotate(-20 282 158)"/>
+    <ellipse cx="288" cy="140" rx="6" ry="4" fill="#507040" opacity="0.6" transform="rotate(15 288 140)"/>
+    <ellipse cx="360" cy="152" rx="7" ry="5" fill="#608050" opacity="0.7" transform="rotate(25 360 152)"/>
+    <ellipse cx="355" cy="135" rx="5" ry="4" fill="#507040" opacity="0.6" transform="rotate(-10 355 135)"/>
+  </g>
+  <!-- tall weeds -->
+  <line x1="240" y1="205" x2="236" y2="175" stroke="#708060" stroke-width="2" stroke-linecap="round"/>
+  <line x1="248" y1="205" x2="250" y2="170" stroke="#607050" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="400" y1="204" x2="398" y2="178" stroke="#708060" stroke-width="2" stroke-linecap="round"/>
+  <line x1="408" y1="205" x2="412" y2="172" stroke="#607050" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- no figure — emptiness -->
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">几年后，杂草长出来了</text>
+</svg>
+
+      <!-- SEA scenes -->
+      <svg class="scene-svg" id="sea-scene-0" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="s0sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2840"/>
+      <stop offset="100%" stop-color="#2a4060"/>
+    </linearGradient>
+    <linearGradient id="s0sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a58"/>
+      <stop offset="100%" stop-color="#0e1e30"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#s0sky)"/>
+  <!-- sea -->
+  <rect x="0" y="165" width="640" height="135" fill="url(#s0sea)"/>
+  <!-- horizon line -->
+  <line x1="0" y1="167" x2="640" y2="167" stroke="#4a6880" stroke-width="0.8" opacity="0.5"/>
+  <!-- wave ripples — animated -->
+  <g class="sk">
+    <path d="M0,180 Q80,172 160,180 Q240,188 320,180 Q400,172 480,180 Q560,188 640,180" fill="none" stroke="#3a6078" stroke-width="1.2" opacity="0.5">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-160,0;0,0" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M0,195 Q100,186 200,195 Q300,204 400,195 Q500,186 640,195" fill="none" stroke="#304e68" stroke-width="1" opacity="0.4">
+      <animateTransform attributeName="transform" type="translate" values="0,0;160,0;0,0" dur="7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- ship silhouette -->
+  <polygon points="220,155 420,155 400,172 240,172" fill="#2a2018"/>
+  <rect x="280" y="128" width="14" height="32" fill="#221e16"/>
+  <!-- sail -->
+  <polygon points="294,128 294,152 328,144" fill="#3a3428" opacity="0.7"/>
+  <!-- small figures on deck -->
+  <ellipse cx="310" cy="153" rx="6" ry="7" fill="#1a1714" opacity="0.8"/>
+  <ellipse cx="330" cy="153" rx="6" ry="7" fill="#1a1714" opacity="0.8"/>
+  <!-- petals floating on water — animated -->
+  <g class="sk2">
+    <ellipse cx="340" cy="178" rx="5" ry="3" fill="#D8A0B0" opacity="0.7" transform="rotate(20 340 178)"/>
+    <ellipse cx="370" cy="182" rx="4" ry="2" fill="#C89098" opacity="0.6" transform="rotate(-15 370 182)"/>
+    <ellipse cx="390" cy="175" rx="5" ry="3" fill="#D0A0B0" opacity="0.65" transform="rotate(35 390 175)"/>
+    <ellipse cx="415" cy="185" rx="4" ry="2" fill="#B88890" opacity="0.55" transform="rotate(-8 415 185)"/>
+    <ellipse cx="355" cy="192" rx="3" ry="2" fill="#C89098" opacity="0.5" transform="rotate(22 355 192)"/>
+    <ellipse cx="430" cy="178" rx="4" ry="2.5" fill="#D0A0B0" opacity="0.6" transform="rotate(42 430 178)"/>
+  </g>
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">花瓣随骨灰撒入海中</text>
+</svg>
+
+      <svg class="scene-svg" id="sea-scene-1" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2e48"/>
+      <stop offset="100%" stop-color="#344d68"/>
+    </linearGradient>
+    <linearGradient id="s1sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c3850"/>
+      <stop offset="100%" stop-color="#0c1a28"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#s1sky)"/>
+  <rect x="0" y="175" width="640" height="125" fill="url(#s1sea)"/>
+  <!-- horizon -->
+  <line x1="0" y1="177" x2="640" y2="177" stroke="#3a5870" stroke-width="0.8" opacity="0.6"/>
+  <!-- subtle wave -->
+  <g class="sk">
+    <path d="M0,190 Q80,183 160,190 Q240,197 320,190 Q400,183 480,190 Q560,197 640,190" fill="none" stroke="#2e4e68" stroke-width="1" opacity="0.4">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-160,0;0,0" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <!-- location circle — no fixed address -->
+  <circle cx="320" cy="125" r="30" fill="none" stroke="rgba(160,200,240,0.22)" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="320" y="129" text-anchor="middle" fill="rgba(180,215,245,0.28)" font-size="9" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">无固定地点</text>
+  <!-- shore ground -->
+  <rect x="0" y="252" width="640" height="48" fill="#1e1810"/>
+  <path d="M0,252 Q160,248 320,252 Q480,256 640,252" fill="#281e12"/>
+
+
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">只能对着大海，说一声想你</text>
+</svg>
+
+      <svg class="scene-svg" id="sea-scene-2" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2838"/>
+      <stop offset="100%" stop-color="#2c4258"/>
+    </linearGradient>
+    <linearGradient id="s2sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#183248"/>
+      <stop offset="100%" stop-color="#0c1820"/>
+    </linearGradient>
+    <radialGradient id="s2shimmer" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0%" stop-color="#4a7898" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1a3048" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#s2sky)"/>
+  <rect x="0" y="155" width="640" height="145" fill="url(#s2sea)"/>
+  <rect width="640" height="300" fill="url(#s2shimmer)"/>
+  <!-- horizon line -->
+  <line x1="0" y1="157" x2="640" y2="157" stroke="#3a5870" stroke-width="1" opacity="0.6"/>
+  <!-- subtle water texture — animated shimmer -->
+  <g class="sk">
+    <path d="M40,172  Q90,167  140,172 Q190,177 240,172" fill="none" stroke="#3a6080" stroke-width="0.8" opacity="0.35"/>
+    <path d="M200,185 Q260,179 320,185 Q380,191 440,185" fill="none" stroke="#304e68" stroke-width="0.8" opacity="0.3"/>
+    <path d="M100,198 Q160,193 220,198 Q280,203 340,198" fill="none" stroke="#3a6080" stroke-width="0.8" opacity="0.25"/>
+    <path d="M380,175 Q430,170 480,175 Q530,180 580,175" fill="none" stroke="#304e68" stroke-width="0.8" opacity="0.3"/>
+  </g>
+  <!-- sky — a few faint stars/clouds -->
+  <circle cx="140" cy="50"  r="1.2" fill="#7090b0" opacity="0.3"/>
+  <circle cx="280" cy="35"  r="1"   fill="#7090b0" opacity="0.25"/>
+  <circle cx="440" cy="60"  r="1.2" fill="#7090b0" opacity="0.3"/>
+  <circle cx="560" cy="40"  r="1"   fill="#7090b0" opacity="0.2"/>
+  <circle cx="80"  cy="80"  r="0.8" fill="#7090b0" opacity="0.2"/>
+  <!-- empty — the emptiness IS the point -->
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">祭扫时，不知道面朝哪里</text>
+</svg>
+
+      <!-- TREE scenes -->
+      <svg class="scene-svg" id="tree-scene-0" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="t0sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4040"/>
+      <stop offset="100%" stop-color="#4a7058"/>
+    </linearGradient>
+    <linearGradient id="t0ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a5030"/>
+      <stop offset="100%" stop-color="#283820"/>
+    </linearGradient>
+    <radialGradient id="t0glow" cx="0.5" cy="0.65" r="0.5">
+      <stop offset="0%" stop-color="#5a9040" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#t0sky)"/>
+  <rect x="0" y="205" width="640" height="95" fill="url(#t0ground)"/>
+  <rect width="640" height="300" fill="url(#t0glow)"/>
+  <!-- distant trees — simple silhouettes -->
+  <rect x="80"  y="160" width="8"  height="55"  fill="#284030" opacity="0.7"/>
+  <ellipse cx="84"  cy="158" rx="18" ry="15" fill="#304a28" opacity="0.7"/>
+  <rect x="530" y="155" width="9"  height="60"  fill="#284030" opacity="0.6"/>
+  <ellipse cx="534" cy="153" rx="20" ry="16" fill="#304a28" opacity="0.6"/>
+  <rect x="580" y="170" width="7"  height="45"  fill="#284030" opacity="0.5"/>
+  <ellipse cx="583" cy="168" rx="14" ry="12" fill="#304a28" opacity="0.5"/>
+  <!-- sapling — enlarged (~1.5×) -->
+  <line x1="320" y1="270" x2="320" y2="168" stroke="#6a4820" stroke-width="7" stroke-linecap="round"/>
+  <line x1="320" y1="232" x2="295" y2="214" stroke="#6a4820" stroke-width="4" stroke-linecap="round"/>
+  <line x1="320" y1="212" x2="342" y2="196" stroke="#6a4820" stroke-width="4" stroke-linecap="round"/>
+  <!-- sapling crown — enlarged, animated gentle sway -->
+  <g class="sk">
+    <ellipse cx="320" cy="158" rx="34" ry="28" fill="#3a8040" opacity="0.9"/>
+    <ellipse cx="302" cy="167" rx="22" ry="18" fill="#4a9050" opacity="0.8"/>
+    <ellipse cx="338" cy="163" rx="24" ry="20" fill="#508848" opacity="0.8"/>
+    <!-- buds -->
+    <circle cx="304" cy="143" r="5"   fill="#C0D890" opacity="0.8"/>
+    <circle cx="328" cy="138" r="6"   fill="#B8D080" opacity="0.8"/>
+    <circle cx="318" cy="154" r="4.5" fill="#C8E098" opacity="0.8"/>
+  </g>
+  <!-- memorial plaque — "妈妈" vertically centred -->
+  <rect x="285" y="258" width="70" height="22" fill="#8a6030" rx="2"/>
+  <text x="320" y="272" text-anchor="middle" dominant-baseline="middle" fill="#f0d8a0" font-size="9" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">妈妈</text>
+</svg>
+
+      <svg class="scene-svg" id="tree-scene-1" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <!-- dividers -->
+  <rect width="640" height="300" fill="#141210"/>
+  <!-- SPRING panel (0–160) -->
+  <rect x="0"   y="0" width="160" height="265" fill="#243828"/>
+  <line x1="320" y1="0" x2="320" y2="265" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- SUMMER panel (160–320) -->
+  <rect x="160" y="0" width="160" height="265" fill="#1e3420"/>
+  <!-- AUTUMN panel (320–480) -->
+  <rect x="320" y="0" width="160" height="265" fill="#2e2010"/>
+  <!-- WINTER panel (480–640) -->
+  <rect x="480" y="0" width="160" height="265" fill="#202830"/>
+  <!-- dividers between panels -->
+  <line x1="160" y1="0" x2="160" y2="265" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <line x1="320" y1="0" x2="320" y2="265" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <line x1="480" y1="0" x2="480" y2="265" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <g transform="translate(0,-10)">
+  <!-- SPRING tree -->
+  <line x1="80" y1="265" x2="80" y2="170" stroke="#7a5030" stroke-width="7" stroke-linecap="round"/>
+  <line x1="80" y1="220" x2="58"  y2="202" stroke="#7a5030" stroke-width="4" stroke-linecap="round"/>
+  <line x1="80" y1="205" x2="100" y2="190" stroke="#7a5030" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="80" cy="160" rx="30" ry="24" fill="#4a9848" opacity="0.9"/>
+  <ellipse cx="64" cy="168" rx="20" ry="16" fill="#5aaa58" opacity="0.8"/>
+  <ellipse cx="96" cy="165" rx="22" ry="17" fill="#60b060" opacity="0.8"/>
+  <!-- spring blossoms -->
+  <g class="sk">
+    <circle cx="68" cy="150" r="4"   fill="#F8C0C8" opacity="0.9"/>
+    <circle cx="84" cy="145" r="5"   fill="#F8B8C0" opacity="0.9"/>
+    <circle cx="78" cy="158" r="3.5" fill="#F8D0D8" opacity="0.85"/>
+    <circle cx="95" cy="152" r="4"   fill="#F0C0C8" opacity="0.8"/>
+  </g>
+  <!-- SUMMER tree -->
+  <line x1="240" y1="265" x2="240" y2="148" stroke="#6a4020" stroke-width="8" stroke-linecap="round"/>
+  <line x1="240" y1="210" x2="212" y2="188" stroke="#6a4020" stroke-width="5" stroke-linecap="round"/>
+  <line x1="240" y1="190" x2="266" y2="172" stroke="#6a4020" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="240" cy="134" rx="38" ry="30" fill="#388030" opacity="0.9"/>
+  <ellipse cx="220" cy="144" rx="26" ry="20" fill="#489040" opacity="0.85"/>
+  <ellipse cx="258" cy="140" rx="28" ry="22" fill="#509838" opacity="0.85"/>
+  <ellipse cx="240" cy="120" rx="22" ry="16" fill="#60a040" opacity="0.8"/>
+
+  <!-- AUTUMN tree -->
+  <line x1="400" y1="265" x2="400" y2="155" stroke="#6a4020" stroke-width="8" stroke-linecap="round"/>
+  <line x1="400" y1="210" x2="374" y2="190" stroke="#6a4020" stroke-width="4" stroke-linecap="round"/>
+  <line x1="400" y1="194" x2="424" y2="176" stroke="#6a4020" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="400" cy="142" rx="36" ry="28" fill="#B86820" opacity="0.9"/>
+  <ellipse cx="382" cy="150" rx="24" ry="19" fill="#C87028" opacity="0.85"/>
+  <ellipse cx="418" cy="147" rx="26" ry="21" fill="#D07830" opacity="0.85"/>
+  <!-- falling leaves — animated -->
+  <g class="sk">
+    <ellipse cx="356" cy="190" rx="6" ry="3.5" fill="#C87028" opacity="0.8" transform="rotate(30 356 190)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-6,20" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.2" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="424" cy="205" rx="5" ry="3"   fill="#D07030" opacity="0.7" transform="rotate(-20 424 205)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;8,18" dur="4s" begin="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.1" dur="4s" begin="1s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="385" cy="220" rx="6" ry="3.5" fill="#B86020" opacity="0.75" transform="rotate(45 385 220)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-4,16" dur="3.5s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.75;0.15" dur="3.5s" begin="0.5s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <!-- WINTER tree -->
+  <line x1="560" y1="265" x2="560" y2="162" stroke="#887060" stroke-width="7" stroke-linecap="round"/>
+  <line x1="560" y1="215" x2="536" y2="196" stroke="#887060" stroke-width="4" stroke-linecap="round"/>
+  <line x1="560" y1="198" x2="582" y2="182" stroke="#887060" stroke-width="3" stroke-linecap="round"/>
+  <line x1="560" y1="180" x2="545" y2="168" stroke="#887060" stroke-width="3" stroke-linecap="round"/>
+  <!-- snow on branches -->
+  <path d="M536,196 Q527,192 522,192" stroke="rgba(220,230,240,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M582,182 Q590,179 594,180" stroke="rgba(220,230,240,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M545,168 Q540,165 536,165" stroke="rgba(220,230,240,0.6)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- snowflakes — animated -->
+  <g class="sk2">
+    <circle cx="498" cy="68"  r="1.5" fill="rgba(220,230,245,0.6)"/>
+    <circle cx="534" cy="45"  r="1.2" fill="rgba(220,230,245,0.55)"/>
+    <circle cx="590" cy="80"  r="1.5" fill="rgba(220,230,245,0.5)"/>
+    <circle cx="512" cy="115" r="1"   fill="rgba(220,230,245,0.45)"/>
+    <circle cx="575" cy="130" r="1.2" fill="rgba(220,230,245,0.5)"/>
+    <circle cx="540" cy="100" r="1"   fill="rgba(220,230,245,0.4)"/>
+  </g>
+  </g>
+  <!-- ground line across all panels -->
+  <rect x="0" y="255" width="640" height="45" fill="#141210"/>
+  <text x="320" y="282" text-anchor="middle" fill="rgba(245,240,232,0.35)" font-size="11" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif">树还在长，每次来都能看见变化</text>
+</svg>
+
+      <svg class="scene-svg" id="tree-scene-2" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+  <style>.sk{animation:sk 4s ease-in-out infinite alternate}.sk2{animation:sk 5s 1.5s ease-in-out infinite alternate}@keyframes sk{from{opacity:.7}to{opacity:1}}</style>
+  <defs>
+    <linearGradient id="t2sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4440"/>
+      <stop offset="100%" stop-color="#406850"/>
+    </linearGradient>
+    <linearGradient id="t2ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c6030"/>
+      <stop offset="100%" stop-color="#283c1e"/>
+    </linearGradient>
+    <radialGradient id="t2sun" cx="0.82" cy="0.15" r="0.4">
+      <stop offset="0%" stop-color="#F8D870" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#141210" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="300" fill="url(#t2sky)"/>
+  <rect x="0" y="215" width="640" height="85" fill="url(#t2ground)"/>
+  <rect width="640" height="300" fill="url(#t2sun)"/>
+  <!-- warm sun top-right -->
+  <circle cx="578" cy="42" r="28" fill="#F8D050" opacity="0.10"/>
+  <circle cx="578" cy="42" r="18" fill="#F8D860" opacity="0.14"/>
+  <!-- large mature tree trunk -->
+  <line x1="320" y1="290" x2="320" y2="140" stroke="#7a5030" stroke-width="18" stroke-linecap="round"/>
+  <line x1="320" y1="210" x2="265" y2="178" stroke="#7a5030" stroke-width="10" stroke-linecap="round"/>
+  <line x1="320" y1="188" x2="374" y2="162" stroke="#7a5030" stroke-width="9" stroke-linecap="round"/>
+  <line x1="320" y1="168" x2="285" y2="148" stroke="#7a5030" stroke-width="7" stroke-linecap="round"/>
+  <line x1="320" y1="155" x2="355" y2="138" stroke="#7a5030" stroke-width="6" stroke-linecap="round"/>
+  <!-- tree canopy — multi-layer -->
+  <ellipse cx="320" cy="112" rx="88"  ry="72"  fill="#3a8838" opacity="0.9"/>
+  <ellipse cx="285" cy="128" rx="60"  ry="48"  fill="#4a9840" opacity="0.85"/>
+  <ellipse cx="358" cy="122" rx="64"  ry="52"  fill="#58a048" opacity="0.85"/>
+  <ellipse cx="320" cy="88"  rx="56"  ry="44"  fill="#68b050" opacity="0.80"/>
+  <ellipse cx="300" cy="74"  rx="38"  ry="30"  fill="#78b858" opacity="0.75"/>
+  <!-- cherry blossoms on canopy — animated sway -->
+  <g class="sk">
+    <circle cx="285" cy="80"  r="5" fill="#F8C0C0" opacity="0.8"/>
+    <circle cx="308" cy="66"  r="6" fill="#F8B8B8" opacity="0.8"/>
+    <circle cx="332" cy="72"  r="5" fill="#F8C8C8" opacity="0.75"/>
+    <circle cx="354" cy="83"  r="5" fill="#F0C0C0" opacity="0.7"/>
+    <circle cx="370" cy="100" r="4" fill="#F8C0C8" opacity="0.7"/>
+    <circle cx="272" cy="104" r="4" fill="#F0C0C8" opacity="0.65"/>
+  </g>
+  <!-- family — three unified silhouette figures beneath tree -->
+  <!-- adult left — seated, arms around knees -->
+  <ellipse cx="188" cy="234" rx="10" ry="11" fill="#201c14" opacity="0.75"/>
+  <line x1="188" y1="245" x2="188" y2="268" stroke="#201c14" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+  <line x1="188" y1="254" x2="178" y2="264" stroke="#201c14" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="188" y1="254" x2="198" y2="262" stroke="#201c14" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- adult right — standing -->
+  <ellipse cx="450" cy="232" rx="10" ry="11" fill="#201c14" opacity="0.75"/>
+  <line x1="450" y1="243" x2="450" y2="268" stroke="#201c14" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+  <line x1="450" y1="252" x2="440" y2="262" stroke="#201c14" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <line x1="450" y1="252" x2="460" y2="262" stroke="#201c14" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- child — small, running -->
+  <ellipse cx="388" cy="248" rx="8" ry="9" fill="#201c14" opacity="0.75"/>
+  <line x1="388" y1="257" x2="388" y2="272" stroke="#201c14" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+  <line x1="388" y1="262" x2="378" y2="270" stroke="#201c14" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <line x1="388" y1="262" x2="398" y2="270" stroke="#201c14" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+</svg>
+
+    </div><!-- end scene-container -->
+
+    <!-- Narration -->
+    <div class="narration-box">
+      <p class="narration-text" id="narration-text">正在加载故事...</p>
+    </div>
+
+    <!-- Data panel -->
+    <div class="data-panel" id="data-panel">
+      <div class="data-item">
+        <div class="data-label">综合费用</div>
+        <div class="data-value" id="data-cost">—</div>
+        <div class="data-bar"><div class="data-fill" id="fill-cost" style="width:0%"></div></div>
+      </div>
+      <div class="data-item">
+        <div class="data-label">碳足迹</div>
+        <div class="data-value" id="data-eco">—</div>
+        <div class="data-bar"><div class="data-fill" id="fill-eco" style="width:0%"></div></div>
+      </div>
+      <div class="data-item">
+        <div class="data-label">情感影响</div>
+        <div class="data-value" id="data-emotion">—</div>
+        <div class="data-bar"><div class="data-fill" id="fill-emotion" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="story-nav">
+      <button class="story-nav-btn" id="btn-prev" onclick="prevScene()" disabled>‹</button>
+      <button class="story-nav-btn" id="btn-next" onclick="nextScene()">›</button>
+      <button class="btn-continue-story" onclick="goToCompare()" id="btn-compare" style="display:none">
+        查看对比 →
+      </button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== SECTION: COMPARE ===================== -->
+<section class="page-section" id="section-compare">
+  <span class="section-eyebrow">Step 04 · 方式对比</span>
+  <h2 class="section-title" style="margin-bottom:40px;">四种方式<br>直接对比</h2>
+
+  <div class="compare-table">
+    <div class="compare-header">
+      <div class="compare-header-cell" style="justify-content:flex-start;padding-left:12px;">对比维度</div>
+      <div class="compare-header-cell"><i class="fa-solid fa-fire"></i> 火葬</div>
+      <div class="compare-header-cell"><i class="fa-solid fa-monument"></i> 土葬</div>
+      <div class="compare-header-cell"><i class="fa-solid fa-water"></i> 海葬</div>
+      <div class="compare-header-cell tree-header"><i class="fa-solid fa-tree"></i> 树葬</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">综合费用</div>
+      <div class="compare-cell">3,000–8,000元</div>
+      <div class="compare-cell">5–30万+</div>
+      <div class="compare-cell">2,000–5,000元</div>
+      <div class="compare-cell tree-col">几百–15,000元</div>
+    </div>
+    <div class="compare-row highlight-tree">
+      <div class="compare-cell">政府补贴</div>
+      <div class="compare-cell">—</div>
+      <div class="compare-cell">—</div>
+      <div class="compare-cell">少量</div>
+      <div class="compare-cell tree-col">最高 2,000元+</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">碳足迹</div>
+      <div class="compare-cell">中等</div>
+      <div class="compare-cell">高</div>
+      <div class="compare-cell">低</div>
+      <div class="compare-cell tree-col">极低（固碳）</div>
+    </div>
+    <div class="compare-row highlight-tree">
+      <div class="compare-cell">占地资源</div>
+      <div class="compare-cell">中等</div>
+      <div class="compare-cell">高</div>
+      <div class="compare-cell">无</div>
+      <div class="compare-cell tree-col">极低</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">可祭扫性</div>
+      <div class="compare-cell">骨灰堂</div>
+      <div class="compare-cell">固定墓地</div>
+      <div class="compare-cell">无固定点</div>
+      <div class="compare-cell tree-col">生态园，常年开放</div>
+    </div>
+    <div class="compare-row highlight-tree">
+      <div class="compare-cell">长期维护</div>
+      <div class="compare-cell">寄存费持续</div>
+      <div class="compare-cell">维护费高</div>
+      <div class="compare-cell">无需</div>
+      <div class="compare-cell tree-col">园区永久养护</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">情感支持</div>
+      <div class="compare-cell">拥挤疏离</div>
+      <div class="compare-cell">沉重压力</div>
+      <div class="compare-cell">难以寄托</div>
+      <div class="compare-cell tree-col">自然疗愈</div>
+    </div>
+  </div>
+
+  <div class="recommendation-box">
+    <div class="rec-icon"><i class="fa-solid fa-tree"></i></div>
+    <div class="rec-title">树葬</div>
+    <p class="rec-text">
+      费用低，对环境友好，祭扫也有固定地点。<br>
+      在国内多个城市有政府补贴，实际花费可以很少。<br>
+      目前来看，综合性价比最高的选择之一。
+    </p>
+    <button class="rec-cta" onclick="window.open('combined.html#page-4','_blank')">
+      了解树葬详情 →
+    </button>
+  </div>
+
+  <button class="btn-ghost" onclick="goToMethod()">← 重新选择</button>
+</section>
+
+
+<script>
+  // ===== STATE =====
+  let selectedIdentity = null;
+  let selectedMethod = null;
+  let currentScene = 0;
+  let totalScenes = 3;
+
+  // ===== STORY DATA =====
+  const storyData = {
+    fire: {
+      label: '<i class="fa-solid fa-fire"></i> 火葬',
+      narrations: [
+        '你捧着骨灰盒走进骨灰堂，走廊的灯光有点暗，格子间一排排的。管理员递来一张单子：火化费 800 元，骨灰寄存一年 600 元，交完就可以走了。',
+        '你把骨灰盒放进 B-317 格，关上小门。空间很小，周围还有其他家属在等。你想多停一会儿，但后面有人在排队。',
+        '年年来，走廊越来越满，寄存费也在涨。你有时会想，这是不是他/她想待的地方。'
+      ],
+      cost: '3,000–8,000元（含寄存）',
+      costLevel: 'mid',
+      costWidth: 35,
+      eco: '中等（火化能耗）',
+      ecoLevel: 'mid',
+      ecoWidth: 50,
+      emotion: '空间逼仄，难以久留',
+      emotionLevel: 'mid',
+      emotionWidth: 45
+    },
+    earth: {
+      label: '<i class="fa-solid fa-monument"></i> 土葬',
+      narrations: [
+        '棺材下葬，费用清单你一直拿在手里——墓地 12 万，石料加工 2.5 万，管理费每年另算。',
+        '家里为这块墓地掏了大半积蓄，有人还借了钱。旁边已经快满，都是最近几年新立的碑。',
+        '几年后，墓碑开始风化，杂草冒了出来，修一次又是一笔钱。这块地，能被好好维护多少年？'
+      ],
+      cost: '5万–30万+',
+      costLevel: 'high',
+      costWidth: 90,
+      eco: '高（石材开采、防腐剂）',
+      ecoLevel: 'high',
+      ecoWidth: 88,
+      emotion: '经济负担重，后期维护费用高',
+      emotionLevel: 'high',
+      emotionWidth: 80
+    },
+    sea: {
+      label: '<i class="fa-solid fa-water"></i> 海葬',
+      narrations: [
+        '船在海上，仪式很短，花瓣和骨灰一起撒下去。海风很大，你站在甲板上，什么也没说出来。',
+        '没有墓碑，没有固定的地点。想念了，只能去海边站站，对着远处说几句话，没有回应。',
+        '有人觉得这样很自由，但更多家属说，缺一个具体的地方，祭扫的时候不知道面朝哪里。'
+      ],
+      cost: '2,000–5,000元',
+      costLevel: 'low',
+      costWidth: 20,
+      eco: '低（船只燃油少量）',
+      ecoLevel: 'low',
+      ecoWidth: 18,
+      emotion: '无固定地点，难以祭扫',
+      emotionLevel: 'mid',
+      emotionWidth: 40
+    },
+    tree: {
+      label: '<i class="fa-solid fa-tree"></i> 树葬',
+      narrations: [
+        '你把骨灰盒放在树根旁，盖上土。旁边是一棵海棠树苗，园区的人给了一块木牌，上面刻着名字。费用单上写的是 1,800 元，他们说这棵树会一直在这里。',
+        '春天开花，夏天叶子很密，秋天落叶，冬天有雪。树还在长，你每次来都能看见一点变化。',
+        '你坐在树下，孩子在旁边跑来跑去。木牌还挂在那里，奶奶的名字在上面。感觉她没走远。'
+      ],
+      cost: '3,000–15,000元，还有补贴',
+      costLevel: 'low',
+      costWidth: 12,
+      eco: '极低（可降解，树木固碳）',
+      ecoLevel: 'low',
+      ecoWidth: 8,
+      emotion: '有地方去，来了也不觉得沉重',
+      emotionLevel: 'low',
+      emotionWidth: 15
+    }
+  };
+
+  // ===== NAVIGATION =====
+  function showSection(id) {
+    document.querySelectorAll('.page-section').forEach(s => {
+      s.classList.remove('active');
+      s.style.display = '';
+    });
+    const el = document.getElementById(id);
+    el.style.display = 'flex';
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function selectIdentity(card) {
+    document.querySelectorAll('.identity-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedIdentity = card.dataset.identity;
+    document.getElementById('identity-confirm').disabled = false;
+  }
+
+  function goToIdentity() { showSection('section-identity'); }
+
+  function goToMethod() {
+    showSection('section-method');
+    document.querySelectorAll('.method-card').forEach((c, i) => {
+      c.style.animation = 'none';
+      setTimeout(() => {
+        c.style.animation = `fadeInUp 0.45s ease ${i * 0.07}s both`;
+      }, 10);
+    });
+  }
+
+  function goToStory(method) {
+    selectedMethod = method;
+    currentScene = 0;
+    showSection('section-story');
+    updateStory();
+  }
+
+  function goToCompare() { showSection('section-compare'); }
+
+  // ===== STORY LOGIC =====
+  function updateStory() {
+    const data = storyData[selectedMethod];
+
+    // Label
+    document.getElementById('story-label').innerHTML = data.label;
+
+    // Show correct scene
+    document.querySelectorAll('.scene-svg').forEach(s => s.classList.remove('active'));
+    const sceneEl = document.getElementById(`${selectedMethod}-scene-${currentScene}`);
+    if (sceneEl) sceneEl.classList.add('active');
+
+    // Narration
+    const narEl = document.getElementById('narration-text');
+    narEl.style.opacity = 0;
+    setTimeout(() => {
+      narEl.textContent = data.narrations[currentScene];
+      narEl.style.opacity = 1;
+    }, 300);
+
+    // Progress dots
+    document.querySelectorAll('.scene-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentScene);
+    });
+
+    // Data panel (only on last scene)
+    const panel = document.getElementById('data-panel');
+    if (currentScene === totalScenes - 1) {
+      panel.style.opacity = '1';
+      document.getElementById('data-cost').textContent = data.cost;
+      document.getElementById('data-eco').textContent = data.eco;
+      document.getElementById('data-emotion').textContent = data.emotion;
+
+      const fillCost = document.getElementById('fill-cost');
+      const fillEco = document.getElementById('fill-eco');
+      const fillEmotion = document.getElementById('fill-emotion');
+
+      fillCost.className = `data-fill fill-${data.costLevel}`;
+      fillEco.className = `data-fill fill-${data.ecoLevel}`;
+      fillEmotion.className = `data-fill fill-${data.emotionLevel}`;
+
+      setTimeout(() => {
+        fillCost.style.width = data.costWidth + '%';
+        fillEco.style.width = data.ecoWidth + '%';
+        fillEmotion.style.width = data.emotionWidth + '%';
+      }, 200);
+
+      document.getElementById('btn-compare').style.display = 'inline-block';
+    } else {
+      panel.style.opacity = '0.3';
+      document.getElementById('fill-cost').style.width = '0%';
+      document.getElementById('fill-eco').style.width = '0%';
+      document.getElementById('fill-emotion').style.width = '0%';
+      document.getElementById('btn-compare').style.display = 'none';
+    }
+
+    // Nav buttons
+    document.getElementById('btn-prev').disabled = currentScene === 0;
+    document.getElementById('btn-next').disabled = currentScene === totalScenes - 1;
+  }
+
+  function prevScene() {
+    if (currentScene > 0) { currentScene--; updateStory(); }
+  }
+
+  function nextScene() {
+    if (currentScene < totalScenes - 1) { currentScene++; updateStory(); }
+  }
+</script>
+</body>
+</html>
